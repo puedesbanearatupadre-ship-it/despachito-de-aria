@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Aria 3D — Amigo virtual en tiempo real</title>
+<style>
+  :root { --azul: #3b82f6; --fondo: #0b1220; --panel: #111c33; --texto: #e5edff; --suave: #8fa3c8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--fondo); color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { padding: 10px 14px; background: var(--panel); display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center; justify-content: space-between; }
+  header h1 { font-size: 18px; margin: 0; }
+  header h1 small { color: var(--suave); font-weight: normal; font-size: 13px; }
+  #estado { font-size: 13px; color: var(--suave); }
+  #estado.ok { color: #7ee2a8; }
+  #estado.error { color: #ff9a9a; }
+  main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #escenario { position: relative; flex: 1 1 52%; min-height: 300px;
+    background: radial-gradient(ellipse at 50% 30%, #1d3a6e 0%, #0b1220 70%); }
+  #escenario canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #botones { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; padding: 0 8px; }
+  #botones button, .btn-peq { background: rgba(17, 28, 51, .85); color: var(--texto);
+    border: 1px solid #2b4a7d; border-radius: 999px; padding: 8px 14px; font-size: 15px;
+    cursor: pointer; }
+  #botones button:active { background: var(--azul); }
+  #chat { flex: 1 1 48%; display: flex; flex-direction: column; min-height: 220px;
+    background: var(--panel); border-top: 1px solid #22345c; }
+  #log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .burbuja { max-width: 85%; padding: 9px 12px; border-radius: 14px; line-height: 1.45; font-size: 15px;
+    white-space: pre-wrap; word-break: break-word; }
+  .burbuja.jose { align-self: flex-end; background: var(--azul); color: #fff;
+    border-bottom-right-radius: 4px; }
+  .burbuja.aria { align-self: flex-start; background: #1c2c4e; border-bottom-left-radius: 4px; }
+  .burbuja.sistema { align-self: center; background: transparent; color: var(--suave);
+    font-size: 13px; text-align: center; }
+  #entrada { display: flex; gap: 8px; padding: 10px; }
+  #texto { flex: 1; padding: 11px 12px; border-radius: 12px; border: 1px solid #2b4a7d;
+    background: #0b1526; color: var(--texto); font-size: 16px; }
+  #enviar, #micro { padding: 11px 16px; border-radius: 12px; border: none; font-size: 16px;
+    cursor: pointer; background: var(--azul); color: #fff; }
+  #micro { background: #1c2c4e; }
+  #micro.escuchando { background: #dc2626; }
+  #micro:disabled { opacity: .45; cursor: default; }
+  #aviso-voz { font-size: 12px; color: var(--suave); padding: 0 12px 8px; }
+  @media (min-width: 800px) {
+    main { flex-direction: row; }
+    #escenario { flex: 1 1 60%; min-height: 0; }
+    #chat { flex: 1 1 40%; border-top: none; border-left: 1px solid #22345c; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aria 3D <small>— tu amiga virtual, en directo (sin vídeos de 66 s)</small></h1>
+  <div id="estado">Cargando…</div>
+</header>
+<main>
+  <div id="escenario">
+    <div id="botones">
+      <button type="button" id="btnGuino" title="Aria guiña un ojo">😉 Guiñar</button>
+      <button type="button" id="btnSonrie" title="Aria sonríe">😊 Sonreír</button>
+      <button type="button" id="btnSaluda" title="Aria saluda con la mano">👋 Saludar</button>
+      <label class="btn-peq" title="Cargar tu propio modelo .vrm (por ejemplo, hecho con VRoid Studio)">📁 Probar mi .vrm
+        <input type="file" id="fileVrm" accept=".vrm" hidden />
+      </label>
+    </div>
+  </div>
+  <div id="chat">
+    <div id="log">
+      <div class="burbuja sistema">Escribe o pulsa 🎤 y habla. Aria responde en segundos y mueve la boca al hablar. Prueba también los botones de abajo del escenario.</div>
+    </div>
+    <div id="entrada">
+      <input id="texto" type="text" placeholder="Escribe a Aria…" autocomplete="off" />
+      <button type="button" id="micro" title="Hablar con el micrófono">🎤</button>
+      <button type="button" id="enviar">Enviar</button>
+    </div>
+    <div id="aviso-voz"></div>
+  </div>
+</main>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
+
+// =====================================================================
+// CONFIGURACIÓN — cambia aquí el modelo cuando tengas tu Aria en .vrm
+// =====================================================================
+// Modelo de ejemplo oficial de three-vrm (pixiv): VRM 1.0, 10,7 MB,
+// licencia libre de ejemplo. "AliciaSolid.vrm" ya no está en el repo
+// oficial, por eso se usa este. Para poner tu modelo:
+//   1) Copia tu archivo .vrm a esta misma carpeta (vrm/)
+//   2) Cambia la línea de abajo por: const MODEL_URL = './aria.vrm';
+//   (o usa el botón "📁 Probar mi .vrm" sin tocar nada)
+const MODEL_URL = 'https://raw.githubusercontent.com/pixiv/three-vrm/release/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm';
+// Si el enlace principal falla, se prueba este espejo (mismo archivo, jsDelivr):
+const FALLBACK_MODEL_URL = 'https://cdn.jsdelivr.net/gh/pixiv/three-vrm@release/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm';
+
+// Etiquetas que la IA puede poner en su respuesta -> expresión del modelo.
+// Como mucho una por respuesta, y solo a veces.
+const ETIQUETAS = {
+  'guiño': 'wink',
+  'sonríe': 'happy',
+  'enfado': 'angry',
+  'triste': 'sad',
+  'sorpresa': 'surprised',
+};
+// Expresión VRM real para cada acción (nombres del estándar VRM 1.0):
+const ACCIONES = {
+  wink: ['blinkLeft'],       // guiñar: cerrar solo el ojo izquierdo
+  happy: ['happy'],
+  angry: ['angry'],
+  sad: ['sad'],
+  surprised: ['surprised'],
+};
+
+// =====================================================================
+// Estado general
+// =====================================================================
+const $ = (id) => document.getElementById(id);
+const estadoEl = $('estado');
+const logEl = $('log');
+const textoEl = $('texto');
+
+function setEstado(msg, clase) {
+  estadoEl.textContent = msg;
+  estadoEl.className = clase || '';
+}
+
+function burbuja(texto, quien) {
+  const d = document.createElement('div');
+  d.className = 'burbuja ' + quien;
+  d.textContent = texto;
+  logEl.appendChild(d);
+  logEl.scrollTop = logEl.scrollHeight;
+  return d;
+}
+
+// =====================================================================
+// Escena 3D
+// =====================================================================
+const escenario = $('escenario');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0); // fondo transparente: se ve el degradado CSS
+escenario.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
+camera.position.set(0, 1.32, 2.4);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.12, 0);
+controls.enablePan = false;
+controls.enableDamping = true;
+controls.minDistance = 1.2;
+controls.maxDistance = 4.5;
+controls.minPolarAngle = 0.6;
+controls.maxPolarAngle = 1.9;
+controls.update();
+
+const luzSol = new THREE.DirectionalLight(0xffffff, Math.PI);
+luzSol.position.set(1, 2, 2);
+scene.add(luzSol);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.9));
+
+// Disco suave bajo los pies, para que no flote en el vacío
+const disco = new THREE.Mesh(
+  new THREE.CircleGeometry(1.1, 48),
+  new THREE.MeshBasicMaterial({ color: 0x1b2b4a, transparent: true, opacity: 0.55 })
+);
+disco.rotation.x = -Math.PI / 2;
+disco.position.y = 0.001;
+scene.add(disco);
+
+function ajustarTamano() {
+  const w = escenario.clientWidth, h = escenario.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  // En móvil vertical, alejar un poco la cámara para que quepa el cuerpo
+  camera.position.z = camera.aspect < 0.8 ? 3.1 : 2.4;
+}
+window.addEventListener('resize', ajustarTamano);
+ajustarTamano();
+
+// =====================================================================
+// Carga del modelo VRM
+// =====================================================================
+let vrm = null;
+let expresionesDisponibles = new Set();
+let baseHipsY = 0;
+let baseRotaciones = {}; // nombre de hueso -> Euler original (para el saludo)
+
+const loader = new GLTFLoader();
+loader.crossOrigin = 'anonymous';
+loader.register((parser) => new VRMLoaderPlugin(parser));
+
+function tieneExpresion(nombre) { return expresionesDisponibles.has(nombre); }
+
+function cargarModelo(url, esReintento) {
+  setEstado('Cargando modelo… 0%');
+  return loader.loadAsync(url, (p) => {
+    if (p.total) setEstado('Cargando modelo… ' + Math.round(100 * p.loaded / p.total) + '%');
+  }).then((gltf) => {
+    const nuevo = gltf.userData.vrm;
+    if (!nuevo) throw new Error('El archivo no es un VRM válido');
+
+    // Quitar el modelo anterior si había uno
+    if (vrm) {
+      scene.remove(vrm.scene);
+      VRMUtils.deepDispose(vrm.scene);
+    }
+    vrm = nuevo;
+
+    // Optimizaciones recomendadas por la documentación oficial
+    VRMUtils.removeUnnecessaryVertices(gltf.scene);
+    VRMUtils.combineSkeletons(gltf.scene);
+    VRMUtils.combineMorphs(vrm);
+    VRMUtils.rotateVRM0(vrm); // gira el modelo si es VRM 0.x (mira hacia atrás)
+
+    vrm.scene.traverse((obj) => { obj.frustumCulled = false; });
+    scene.add(vrm.scene);
+
+    // La mirada sigue a la cámara (a ti)
+    if (vrm.lookAt) {
+      vrm.lookAt.target = camera;
+      vrm.lookAt.autoUpdate = true;
+    }
+
+    // Qué expresiones trae este modelo (para no pedirle las que no tiene)
+    expresionesDisponibles = new Set(
+      (vrm.expressionManager ? vrm.expressionManager.expressions : []).map((e) => e.expressionName)
+    );
+    const lista = [...expresionesDisponibles].join(', ') || 'ninguna';
+    console.log('Expresiones del modelo:', lista);
+
+    // Guardar postura base para la respiración y el saludo
+    const hips = vrm.humanoid ? vrm.humanoid.getNormalizedBoneNode('hips') : null;
+    baseHipsY = hips ? hips.position.y : 0;
+    baseRotaciones = {};
+    ['rightUpperArm', 'rightLowerArm', 'rightHand', 'leftUpperArm'].forEach((n) => {
+      const hueso = vrm.humanoid ? vrm.humanoid.getNormalizedBoneNode(n) : null;
+      if (hueso) baseRotaciones[n] = hueso.rotation.clone();
+    });
+
+    setEstado('Aria lista ✓ — expresiones: ' + lista, 'ok');
+    return vrm;
+  }).catch((err) => {
+    console.error('Error cargando el modelo:', err);
+    if (!esReintento && FALLBACK_MODEL_URL && url !== FALLBACK_MODEL_URL) {
+      setEstado('El enlace principal falló, probando el espejo…');
+      return cargarModelo(FALLBACK_MODEL_URL, true);
+    }
+    setEstado('No se pudo cargar el modelo. Revisa la conexión a internet y recarga la página.', 'error');
+    burbuja('No pude cargar el modelo 3D. Comprueba que tienes internet (el modelo y las librerías se descargan de jsDelivr/GitHub) y recarga la página.', 'sistema');
+    throw err;
+  });
+}
+
+cargarModelo(MODEL_URL, false);
+
+// Botón "Probar mi .vrm": carga un archivo local sin tocar el código
+$('fileVrm').addEventListener('change', (ev) => {
+  const archivo = ev.target.files && ev.target.files[0];
+  if (!archivo) return;
+  setEstado('Cargando tu modelo ' + archivo.name + '…');
+  cargarModelo(URL.createObjectURL(archivo), true)
+    .then(() => burbuja('Modelo cargado: ' + archivo.name, 'sistema'))
+    .catch(() => {});
+  ev.target.value = '';
+});
+
+// =====================================================================
+// Expresiones: objetivos con fundido suave (nada de saltos bruscos)
+// =====================================================================
+const exprObjetivo = {}; // nombre -> peso objetivo 0..1
+const exprActual = {};   // nombre -> peso actual (con fundido)
+
+function setExpr(nombre, peso) {
+  if (!vrm || !vrm.expressionManager || !tieneExpresion(nombre)) return;
+  exprObjetivo[nombre] = Math.max(0, Math.min(1, peso));
+  if (!(nombre in exprActual)) exprActual[nombre] = 0;
+}
+
+// Dispara una expresión y la suelta sola al cabo de `ms`
+function dispararExpresion(accion, ms) {
+  if (!vrm) return;
+  const nombres = ACCIONES[accion] || [accion];
+  nombres.forEach((n) => {
+    if (tieneExpresion(n)) {
+      setExpr(n, 1);
+      setTimeout(() => setExpr(n, 0), ms || 2500);
+    }
+  });
+  // Si el modelo no tiene esa expresión, no pasa nada (no se rompe).
+}
+
+// Guiñar: si no hay 'blinkLeft', probar 'blinkRight' y luego 'blink'
+function guinar() {
+  if (!vrm) return;
+  if (tieneExpresion('blinkLeft')) { setExpr('blinkLeft', 1); setTimeout(() => setExpr('blinkLeft', 0), 550); }
+  else if (tieneExpresion('blinkRight')) { setExpr('blinkRight', 1); setTimeout(() => setExpr('blinkRight', 0), 550); }
+  else if (tieneExpresion('blink')) { setExpr('blink', 1); setTimeout(() => setExpr('blink', 0), 550); }
+}
+
+// =====================================================================
+// Parpadeo automático cada 2-6 s
+// =====================================================================
+let proximoParpadeo = performance.now() + 2500;
+let parpadeoInicio = 0;
+const PARPADEO_MS = 180;
+
+function actualizarParpadeo(ahora) {
+  if (!vrm) return;
+  if (parpadeoInicio === 0 && ahora >= proximoParpadeo) {
+    parpadeoInicio = ahora;
+  }
+  if (parpadeoInicio !== 0) {
+    const t = (ahora - parpadeoInicio) / PARPADEO_MS;
+    if (t >= 1) {
+      parpadeoInicio = 0;
+      proximoParpadeo = ahora + 2000 + Math.random() * 4000;
+      aplicarParpadeo(0);
+    } else {
+      aplicarParpadeo(Math.sin(Math.PI * t)); // 0 -> 1 -> 0
+    }
+  }
+}
+
+function aplicarParpadeo(peso) {
+  // 'blink' cierra los dos ojos; si no existe, los dos por separado
+  if (tieneExpresion('blink')) setExpr('blink', peso);
+  else {
+    if (tieneExpresion('blinkLeft')) setExpr('blinkLeft', peso);
+    if (tieneExpresion('blinkRight')) setExpr('blinkRight', peso);
+  }
+}
+
+// =====================================================================
+// Saludo con la mano (brazo derecho). Si no hay huesos, sonríe.
+// =====================================================================
+let saludoInicio = 0;
+const SALUDO_MS = 2200;
+
+function saludar() {
+  if (!vrm || !vrm.humanoid) { dispararExpresion('happy', 2500); return; }
+  const brazo = vrm.humanoid.getNormalizedBoneNode('rightUpperArm');
+  const antebrazo = vrm.humanoid.getNormalizedBoneNode('rightLowerArm');
+  if (!brazo || !antebrazo || !baseRotaciones.rightUpperArm) {
+    dispararExpresion('happy', 2500);
+    return;
+  }
+  if (saludoInicio !== 0) return; // ya está saludando
+  saludoInicio = performance.now();
+  dispararExpresion('happy', SALUDO_MS);
+}
+
+function actualizarSaludo(ahora, tSeg) {
+  if (!vrm || !vrm.humanoid || saludoInicio === 0) return;
+  const brazo = vrm.humanoid.getNormalizedBoneNode('rightUpperArm');
+  const antebrazo = vrm.humanoid.getNormalizedBoneNode('rightLowerArm');
+  const mano = vrm.humanoid.getNormalizedBoneNode('rightHand');
+  const p = (ahora - saludoInicio) / SALUDO_MS;
+  if (p >= 1) {
+    saludoInicio = 0;
+    if (brazo && baseRotaciones.rightUpperArm) brazo.rotation.copy(baseRotaciones.rightUpperArm);
+    if (antebrazo && baseRotaciones.rightLowerArm) antebrazo.rotation.copy(baseRotaciones.rightLowerArm);
+    if (mano && baseRotaciones.rightHand) mano.rotation.copy(baseRotaciones.rightHand);
+    return;
+  }
+  // Subida y bajada suaves (0 -> 1 -> 0)
+  const subida = Math.min(1, p / 0.18);
+  const bajada = Math.min(1, (1 - p) / 0.18);
+  const cantidad = Math.min(subida, bajada);
+  const vaiven = Math.sin(tSeg * 11) * 0.45; // movimiento de la mano
+  if (brazo && baseRotaciones.rightUpperArm) {
+    brazo.rotation.copy(baseRotaciones.rightUpperArm);
+    brazo.rotation.z -= 2.1 * cantidad; // levantar el brazo hacia el lado
+  }
+  if (antebrazo && baseRotaciones.rightLowerArm) {
+    antebrazo.rotation.copy(baseRotaciones.rightLowerArm);
+    antebrazo.rotation.x -= 0.35 * cantidad; // antebrazo un poco hacia delante
+  }
+  if (mano && baseRotaciones.rightHand) {
+    mano.rotation.copy(baseRotaciones.rightHand);
+    mano.rotation.z += vaiven * cantidad; // vaivén de saludo
+  }
+}
+
+// =====================================================================
+// Boca: se mueve EN VIVO mientras habla (no es una boca fija abierta)
+// =====================================================================
+let hablando = false;
+let nivelBoca = 0;
+let impulsoBoca = 0; // sube con cada palabra detectada (onboundary) y decae
+
+function actualizarBoca(delta, tSeg) {
+  if (!vrm || !tieneExpresion('aa')) return;
+  let objetivo = 0;
+  if (hablando) {
+    // Oscilación irregular, como una boca real al hablar
+    const osc = Math.abs(Math.sin(tSeg * 11) * 0.6 + Math.sin(tSeg * 23 + 1.7) * 0.4);
+    objetivo = Math.min(1, 0.2 + 0.8 * osc * (0.6 + 0.4 * impulsoBoca));
+  }
+  // Fundido suave hacia el objetivo (sin saltos)
+  nivelBoca += (objetivo - nivelBoca) * Math.min(1, delta * 18);
+  impulsoBoca = Math.max(0, impulsoBoca - delta * 3);
+  setExpr('aa', nivelBoca);
+}
+
+// =====================================================================
+// Bucle de animación: respiración, parpadeo, boca, expresiones, saludo
+// =====================================================================
+const clock = new THREE.Clock();
+
+function animar() {
+  requestAnimationFrame(animar);
+  const delta = Math.min(clock.getDelta(), 0.1);
+  const t = clock.elapsedTime;
+  const ahora = performance.now();
+
+  if (vrm) {
+    // Respiración suave: el cuerpo sube y baja un poco
+    const hips = vrm.humanoid ? vrm.humanoid.getNormalizedBoneNode('hips') : null;
+    if (hips) hips.position.y = baseHipsY + Math.sin(t * 1.4) * 0.012;
+    const spine = vrm.humanoid ? vrm.humanoid.getNormalizedBoneNode('spine') : null;
+    if (spine) spine.rotation.z = Math.sin(t * 0.9) * 0.015;
+
+    actualizarParpadeo(ahora);
+    actualizarBoca(delta, t);
+    actualizarSaludo(ahora, t);
+
+    // Fundido de todas las expresiones hacia su objetivo
+    for (const nombre of Object.keys(exprObjetivo)) {
+      const obj = exprObjetivo[nombre];
+      const act = exprActual[nombre] || 0;
+      const vel = obj > act ? delta * 7 : delta * 4; // abre rápido, cierra más despacio
+      exprActual[nombre] = act + Math.max(-vel, Math.min(vel, obj - act));
+      if (vrm.expressionManager) vrm.expressionManager.setValue(nombre, exprActual[nombre]);
+    }
+
+    vrm.update(delta);
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+animar();
+
+// Botones de expresiones
+$('btnGuino').addEventListener('click', guinar);
+$('btnSonrie').addEventListener('click', () => dispararExpresion('happy', 2500));
+$('btnSaluda').addEventListener('click', saludar);
+
+// =====================================================================
+// Voz hablada (navegador): elige una voz femenina en español si la hay
+// =====================================================================
+let vozElegida = null;
+
+function elegirVoz() {
+  if (!('speechSynthesis' in window)) return null;
+  const voces = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith('es'));
+  if (!voces.length) return null;
+  const femenina = voces.find((v) => /elvira|helena|luc[ií]a|carmen|laura|sof[ií]a|mar[ií]a|female|femenina|google espa[nñ]ol/i.test(v.name));
+  return femenina || voces.find((v) => v.lang.toLowerCase() === 'es-es') || voces[0];
+}
+
+function cargarVoces() {
+  vozElegida = elegirVoz();
+  if (vozElegida) console.log('Voz elegida:', vozElegida.name, vozElegida.lang);
+}
+if ('speechSynthesis' in window) {
+  cargarVoces();
+  speechSynthesis.onvoiceschanged = cargarVoces;
+}
+
+function hablar(texto) {
+  if (!('speechSynthesis' in window)) { hablando = false; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = 'es-ES';
+  if (vozElegida) u.voice = vozElegida;
+  u.rate = 1.0;
+  u.pitch = 1.05;
+  u.onstart = () => { hablando = true; };
+  u.onend = () => { hablando = false; };
+  u.onerror = () => { hablando = false; };
+  // Cada palabra detectada da un impulso a la boca
+  u.onboundary = () => { impulsoBoca = 1; };
+  speechSynthesis.speak(u);
+}
+
+// =====================================================================
+// Chat con el cerebro (Ollama, a través de /api/chat del servidor local)
+// =====================================================================
+let pensando = null;
+let ocupado = false;
+
+function procesarRespuesta(texto) {
+  // 1) Buscar etiquetas [guiño] [sonríe] [enfado] [triste] [sorpresa]
+  //    y disparar la expresión correspondiente (solo la primera).
+  const re = /\[(guiño|sonríe|enfado|triste|sorpresa)\]/gi;
+  const encontradas = [...texto.matchAll(re)];
+  if (encontradas.length) {
+    const accion = ETIQUETAS[encontradas[0][1].toLowerCase()];
+    if (accion === 'wink') guinar();
+    else dispararExpresion(accion, 3000);
+  }
+  // 2) Quitar las etiquetas del texto que se muestra y se lee en voz alta
+  return texto.replace(re, '').replace(/\s{2,}/g, ' ').trim();
+}
+
+async function enviar(texto) {
+  texto = (texto || '').trim();
+  if (!texto || ocupado) return;
+  ocupado = true;
+  burbuja(texto, 'jose');
+  textoEl.value = '';
+  pensando = burbuja('Aria está pensando…', 'sistema');
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ texto, modo: 'vrm' }),
+    });
+    const data = await res.json();
+    if (pensando) { pensando.remove(); pensando = null; }
+    const limpio = procesarRespuesta(data.respuesta || 'No me ha llegado respuesta.');
+    burbuja(limpio, 'aria');
+    hablar(limpio);
+  } catch (e) {
+    if (pensando) { pensando.remove(); pensando = null; }
+    burbuja('No puedo hablar con el cerebro. Comprueba que el servidor está arrancado y que Ollama está en marcha en el PC.', 'sistema');
+    console.error(e);
+  }
+  ocupado = false;
+  textoEl.focus();
+}
+
+$('enviar').addEventListener('click', () => enviar(textoEl.value));
+textoEl.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter') enviar(textoEl.value);
+});
+
+// =====================================================================
+// Entrada por voz (micrófono del navegador, es-ES)
+// =====================================================================
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const microBtn = $('micro');
+const avisoVoz = $('aviso-voz');
+let reconociendo = false;
+let reconocimiento = null;
+
+if (!SR) {
+  microBtn.disabled = true;
+  avisoVoz.textContent = 'Este navegador no admite dictado por voz: escribe en la caja de texto.';
+} else {
+  reconocimiento = new SR();
+  reconocimiento.lang = 'es-ES';
+  reconocimiento.interimResults = true;
+  reconocimiento.continuous = false;
+
+  reconocimiento.onresult = (ev) => {
+    let final = '';
+    let provisional = '';
+    for (const r of ev.results) {
+      if (r.isFinal) final += r[0].transcript;
+      else provisional += r[0].transcript;
+    }
+    textoEl.value = final || provisional;
+    if (final) enviar(final);
+  };
+  reconocimiento.onend = () => {
+    reconociendo = false;
+    microBtn.classList.remove('escuchando');
+    microBtn.textContent = '🎤';
+  };
+  reconocimiento.onerror = (ev) => {
+    reconociendo = false;
+    microBtn.classList.remove('escuchando');
+    microBtn.textContent = '🎤';
+    if (ev.error === 'not-allowed') avisoVoz.textContent = 'El micrófono está bloqueado: permite el acceso al micrófono en el navegador.';
+    else if (ev.error !== 'no-speech') avisoVoz.textContent = 'Error del micrófono: ' + ev.error;
+  };
+
+  microBtn.addEventListener('click', () => {
+    if (reconociendo) { reconocimiento.stop(); return; }
+    try {
+      speechSynthesis.cancel(); // que no se mezcle su voz con la tuya
+      hablando = false;
+      reconocimiento.start();
+      reconociendo = true;
+      microBtn.classList.add('escuchando');
+      microBtn.textContent = '⏹️';
+      avisoVoz.textContent = 'Escuchando… habla ahora.';
+    } catch (e) {
+      avisoVoz.textContent = 'No se pudo arrancar el micrófono.';
+    }
+  });
+}
+
+// Saludo inicial al abrir la página (sin hablar, para no asustar)
+burbuja('Hola, soy Aria. Ya estoy en directo: escríbeme o pulsa el micrófono y hablamos. Si quieres, prueba los botones de guiñar, sonreír o saludar.', 'aria');
+</script>
+</body>
+</html>

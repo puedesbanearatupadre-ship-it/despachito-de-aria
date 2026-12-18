@@ -1,0 +1,26 @@
+TRASPASO DEL DESPACHITO DE ARIA — PARA JOSE
+============================================
+
+Este zip lleva el proyecto completo y actualizado (V6.2) para seguir en tu
+otra cuenta de Muse.
+
+CÓMO HACER EL TRASPASO
+1. Descarga este zip.
+2. En la otra cuenta, súbelo y pega este primer mensaje:
+
+   «Te paso mi proyecto Despachito de Aria en este zip. Lee primero
+   CONTINUIDAD.md entero y sigue el proyecto siendo totalmente fiel a lo
+   creado: mismo modelo, misma línea, sin inventar ni cambiar la
+   estructura, como si fueras el mismo Ren. Antes de tu primera entrega,
+   ejecuta la verificación de la sección 9 y dime el resultado.»
+
+3. El otro Muse descomprimirá el proyecto, verificará que está íntegro y
+   seguirá desde la V6.2: tu prueba visual de los interiores, los chicos y
+   el mapa, y la elección de la primera semilla de historia.
+
+NOTAS
+- Tu memoria real de Aria (conversaciones) sigue en tu PC, en
+  amigo-virtual\memoria\: los parches nunca la tocan.
+- La V6.2 también va en su parche aparte (parche-despachito-v6.2.zip) para
+  instalarla en tu PC como siempre: cierra la ventana antigua del servidor
+  y arranca con scripts\ARRANCAR_ARIA.bat

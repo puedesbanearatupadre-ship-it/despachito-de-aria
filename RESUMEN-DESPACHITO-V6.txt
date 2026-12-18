@@ -1,0 +1,171 @@
+DESPACHITO DE ARIA v6 — LA ALDEA DE VALDARIA
+============================================
+
+QUÉ HAY DE NUEVO
+----------------
+Aria ya no vive solo en su despacho: ahora sale de casa. Su casa tiene
+exterior (paredes, tejado, puerta y ventanas), un camino de tierra con
+su letrero («A la aldea →» / «Casa de Aria») lleva hasta la aldea
+medieval de Valdaria: una plaza con pozo de piedra y 9 casas con
+entramado de madera, tejados de colores, chimeneas, vallas, faroles,
+barriles y un bosquecillo al fondo. De noche las ventanas se encienden.
+
+En la aldea viven 9 aldeanos, cada uno junto a su casa, con su nombre
+y su rol flotando sobre la cabeza:
+
+- Izan, caballero del escudo rojo. Joven y esbelto, pelo rizado
+  castaño bien visible (sin casco ni diadema), escudo y capa rojos y
+  espada al cinto. El más joven de los caballeros: valiente e
+  impetuoso, entrena cada mañana en la plaza; directo y leal.
+- Edu, caballero del escudo azul. Adolescente, el más bajito y
+  esbelto de los tres, con gafas finas y el pelo corto y peinado.
+  Sereno y estratega: guarda el camino de entrada y conoce cada
+  sendero del bosque.
+- Leo, caballero del escudo dorado, capitán de la guardia. Joven
+  pero el más alto de los tres caballeros. Orgulloso pero justo:
+  habla con autoridad y protege a los vecinos.
+- Popi, monje de la Orden del Alba. Grande y fuerte, calvo y con
+  barba, hábito marrón con la capucha bajada. Bonachón y cocinero de
+  la capilla: siempre tiene pan caliente (su horno de piedra está
+  junto a su casa) y un chiste suave.
+- Pinchi, monje de la Orden del Alba. Barba larga y pelo recogido
+  con coleta, hábito gris. Callado: cuida el campanario de su casa y
+  las velas; habla poco y a veces en parábolas.
+- Don Mariano, Patriarca de la aldea. Barba blanca, gafas doradas,
+  túnica blanca y dorada y bastón con orbe; su casa es la grande de
+  la plaza, con remates dorados. Paternal y sabio: fundó la aldea,
+  conoce todas sus historias y guarda un secreto antiguo que solo
+  cuenta a quien se gana su confianza.
+- Susi, arquera guardiana del bosque. Pelo largo, liso y negro,
+  capa verde elegante con broche dorado y una florecita en el pelo.
+  Aguda, bromista y muy buena tiradora: vigila el bosque desde su
+  puesto, con su blanco de práctica junto a su casa.
+- Andrew, arquero guardián del bosque. Grande y fuerte, pelo oscuro
+  y barba completa. Callado y observador: rastreador de frases
+  cortas que nunca falla un tiro.
+- Sabina, la herbolaria. Pelo largo ondulado castaño con una flor,
+  vestido verde y marrón con delantal claro, zurrón al cinto,
+  frascos de pociones y cesta de hierbas; su casa tiene huerto con
+  flores y manojos de hierbas colgando del alero. Curiosa y alegre:
+  sabe remedios de plantas para casi todo y le encanta contar para
+  qué sirve cada hierba.
+
+CÓMO SE JUEGA
+-------------
+- Botón «Salir» de la barra (o clic en la puerta, o su etiqueta
+  flotante): Aria va a la puerta, hay un fundido breve y aparece
+  fuera. El botón pasa a ser «Entrar».
+- Botón «Aldea»: Aria sale y sigue el camino hasta la plaza.
+- Fuera también andas con WASD, las flechas, el pad táctil o clic en
+  la hierba. Aria esquiva casas, vallas, árboles y aldeanos, y para
+  los paseos largos sigue rutas con puntos de paso (no se atasca
+  detrás de una casa).
+- Hablar con un aldeano: clic en él o en su etiqueta. Aria va hasta
+  él, él se gira a mirarla y el chat cambia a su nombre («💬 Nombre —
+  rol»). Tiene dos atajos («¿Quién eres?» y «Cuéntame de la aldea»),
+  botón «🧹 Olvidar» para borrar solo su charla y «← Volver con
+  Aria». Cada aldeano recuerda su propia conversación y habla con su
+  voz: Elvira para Susi y Sabina, Álvaro (voz masculina) para los
+  demás. Su boca se mueve mientras habla.
+- Si estás fuera y pulsas un botón de dentro (Pizarra, Libros,
+  Ordenador, Ventana, Lectura o Sentarse), Aria entra primero por la
+  puerta y luego va a su sitio, sin que tengas que darle cada paso.
+- La cámara sigue a Aria también fuera (zoom más amplio, y la vista
+  cenital sube más para ver la aldea entera). Si cierras estando
+  fuera, al volver Aria amanece donde se quedó.
+
+LOS NOMBRES Y LAS HISTORIAS
+---------------------------
+Todo lo de los aldeanos (nombre, rol, casa, color, voz, posición,
+personalidad, saludo y aspecto) vive en backend\personajes.json:
+puedes editarlo con el bloc de notas y al reiniciar el servidor los
+cambios se aplican. La historia de la aldea la iremos creando juntos:
+de momento cada aldeano sabe quién es, qué hace y que Aria vive en la
+casa al final del camino; el secreto de Don Mariano está esperando a
+que lo escribamos.
+
+LOS DOS ARREGLOS DE TU PRUEBA DE LA v5.1
+----------------------------------------
+1. Aria ya no imita los errores: en tu captura soltó una frase
+   calcada de los mensajes de error antiguos («algo anda raro con el
+   sistema...») porque esos mensajes guardados entraban en su
+   contexto y los leía como si los hubiera dicho ella. Ahora los
+   turnos de error (y cualquier respuesta que mencione Ollama) quedan
+   fuera de su contexto y de su resumen, y su prompt le dice que
+   nunca hable de Ollama ni de errores técnicos.
+2. Aria sabe qué pone en su pizarra: cuando escribe un consejo, el
+   texto se guarda (memoria\pizarra.txt) y entra en su prompt («En tu
+   pizarra pone ahora mismo: ...»). Al abrir la página, la pizarra
+   recupera el consejo guardado. Pregúntale «¿qué pone en tu
+   pizarra?» y te lo dirá bien.
+
+ARCHIVOS Y DÓNDE VAN
+--------------------
+Copia el contenido del zip en tu carpeta del amigo virtual
+(D:\11 ni lo se\amigo-virtual\amigo-virtual\), sustituyendo los
+archivos con el mismo nombre:
+- despacho\index.html
+- despacho\README-DESPACHO.md
+- backend\app.py
+- backend\personajes.json (nuevo)
+- RESUMEN-DESPACHITO-V6.txt (este archivo)
+
+No hay que tocar nada más: el lanzador, el modelo y tu memoria
+siguen como están. La primera vez, el servidor crea solo la tabla de
+charlas de los aldeanos dentro de tu memoria\memoria.db.
+
+CÓMO PROBARLO
+-------------
+1. Doble clic en scripts\ARRANCAR_ARIA.bat (o en el acceso directo
+   «Aria - Despachito» del escritorio). No descarga nada nuevo.
+2. Pulsa «Salir»: Aria cruza la puerta y ves su casa por fuera.
+3. Pulsa «Aldea» y sigue el camino hasta la plaza con el pozo.
+4. Haz clic en dos o tres aldeanos (por ejemplo Izan, Susi y Don
+   Mariano): escucha sus voces, pregúntales «¿Quién eres?» y vuelve
+   con «← Volver con Aria». Cierra y abre: cada uno recuerda su
+   charla.
+5. Pulsa «Noche» estando fuera: las ventanas de las casas se
+   encienden y los faroles alumbran la plaza.
+6. Vuelve a casa con «Entrar», ve a la pizarra, deja que escriba un
+   consejo y pregúntale en el chat «¿qué pone en tu pizarra?».
+7. Habla un rato con Aria: ya no debería soltar frases de error
+   («algo anda raro con el sistema...»).
+
+QUÉ SE HA VERIFICADO AQUÍ (SIN TU PC)
+-------------------------------------
+- Servidor probado con un Ollama simulado (53 comprobaciones): la
+  charla de cada aldeano va con su nombre y personalidad, los
+  historiales no se mezclan, «Olvidar» borra solo a ese aldeano, los
+  errores de Ollama ya no entran en el contexto de Aria ni en el de
+  los aldeanos, la pizarra se guarda y llega a su prompt, la voz de
+  Álvaro se acepta y una voz inventada cae a Elvira, y lo de la v5
+  (estado, historial, borrar memoria, CORS) sigue pasando.
+- El mundo, probado con números: las 9 casas y los 9 aldeanos están
+  dentro del mapa; el punto para hablar con cada uno está libre y a
+  1,2 m de él; paseos simulados puerta→plaza, plaza→cada aldeano,
+  cada aldeano→puerta y a las cuatro esquinas del mapa llegan todos
+  sin atascarse; la red de rutas conecta los 25 puntos de paso.
+- El reparto es el definitivo (Izan, Edu, Leo, Popi, Pinchi, Don
+  Mariano, Susi, Andrew y Sabina), con las voces y aspectos que
+  pediste (Edu con gafas, Izan con rizos y sin nada en la cabeza,
+  Popi calvo y grande, Pinchi con coleta, Don Mariano con gafas,
+  Susi de pelo largo liso negro).
+- Sintaxis del JavaScript y del Python comprobada; la página servida
+  contiene todas las piezas nuevas y conserva la barra compacta y el
+  sistema de poses.
+- Lo que no se puede comprobar desde aquí es cómo se ve en 3D: las
+  casas, el camino y el atrezo de cada aldeano (cascos, escudos,
+  barbas, gafas, arco, bastón) están colocados por coordenadas
+  razonadas, pero tus ojos son la comprobación final. Si algo queda
+  torcido o descolocado (una barba flotando, un escudo al revés),
+  dímelo y se ajusta con un parche pequeño.
+
+FUENTES Y RIESGO
+----------------
+Sin descargas nuevas: todo el código es de esta casa y las librerías
+son las mismas de siempre (three.js y three-vrm de jsDelivr, el
+modelo VRM de ejemplo oficial de pixiv). Los aldeanos son clones de
+ese modelo con atrezo, así que comparten su cara; cuando pongas tu
+aria.vrm se rehacen solos con tu modelo. Riesgo: el de siempre, el
+visual (ver arriba). El rendimiento debería ir sobrado en tu RTX
+3060: materiales compartidos y solo 3 luces de verdad fuera de casa.

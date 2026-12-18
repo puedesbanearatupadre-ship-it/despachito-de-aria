@@ -1,0 +1,75 @@
+DESPACHITO DE ARIA v5.1 — EL MODELO, CON EL NOMBRE BIEN ESCRITO
+===============================================================
+
+QUÉ PASABA
+----------
+El error 404 del chat no era que faltara descargar el modelo: era una
+errata en la configuración desde noviembre. Aria buscaba el modelo
+«edtore/qwen3.5-hermes» (con una erre) y el modelo real se llama
+«edtorre/qwen3.5-hermes» (con dos). Con el nombre mal escrito, Ollama
+nunca lo encontraba y el chat devolvía 404 aunque el modelo estuviera
+descargado. Y lo estaba: en tu `ollama list` aparece
+edtorre/qwen3.5-hermes:latest (6,6 GB) desde hace dos meses.
+
+EL MODELO ELEGIDO
+-----------------
+El que ya tienes: edtorre/qwen3.5-hermes:latest. Es un Qwen 3.5 de
+9,7B (6,6 GB) ajustado para agentes, con buen español y de sobra para
+tu RTX 3060. Cero descargas: solo se corrige el nombre.
+
+De tu lista, dos alternativas por si algún día quieres probar otro
+cerebro (se cambia una línea en backend\personality.json):
+- hermes3:8b (4,7 GB): especialista en rol y personajes; su ajuste es
+  en inglés, así que su español puede flojear.
+- qwen2.5:7b-instruct (4,7 GB): más ligero y rápido, buen español;
+  si el 9B te pareciera lento, este es el recambio natural.
+
+QUÉ CAMBIA ESTE PARCHE
+----------------------
+1. backend\personality.json: el modelo pasa a llamarse bien,
+   «edtorre/qwen3.5-hermes:latest».
+2. backend\app.py: las llamadas a Ollama van ahora con el modo
+   «pensar» desactivado (Aria responde directa, sin razonar en
+   silencio antes de cada frase) y con ventana de contexto de 8192
+   (la de por defecto de Ollama, 4096, podía cortar charlas largas).
+3. scripts\ARRANCAR_ARIA.bat, INICIAR_DESPACHO.bat e INICIAR_VRM.bat:
+   el nombre del modelo, bien escrito también ahí.
+
+ARCHIVOS Y DÓNDE VAN
+--------------------
+Copia el contenido del zip en tu carpeta del amigo virtual
+(D:\11 ni lo se\amigo-virtual\amigo-virtual\), sustituyendo los
+archivos con el mismo nombre:
+- backend\personality.json
+- backend\app.py
+- scripts\ARRANCAR_ARIA.bat
+- scripts\INICIAR_DESPACHO.bat
+- scripts\INICIAR_VRM.bat
+- RESUMEN-DESPACHITO-V5.1.txt (este archivo)
+
+CÓMO PROBARLO
+-------------
+1. Doble clic en scripts\ARRANCAR_ARIA.bat (o en el acceso directo
+   «Aria - Despachito» del escritorio si ya lo tienes de la V5).
+   Como el modelo ya está descargado, no descarga nada: arranca
+   Ollama si hace falta, el servidor y el navegador.
+2. Escribe «hola»: Aria debería responderte por fin, y hablar con la
+   voz de Elvira (la voz natural ya la tienes instalada).
+3. Prueba también un botón de destino (Pizarra, Lectura...) para ver
+   que sus comentarios ya llegan con texto de verdad.
+
+QUÉ SE HA COMPROBADO AQUÍ
+-------------------------
+- personality.json válido, con el nombre corregido.
+- app.py compila sin errores.
+- Servidor de prueba con un Ollama simulado que tiene tu modelo:
+  /api/estado confirma Ollama y modelo disponibles; el chat responde;
+  y la petición que llega a Ollama lleva el modelo correcto, el modo
+  pensar desactivado y la ventana de 8192.
+Lo que solo se puede comprobar en tu PC: que Aria responda y hable
+con tu Ollama real.
+
+FUENTES Y RIESGO
+----------------
+Ninguna descarga nueva: el modelo ya está en tu PC. Este parche solo
+corrige textos de configuración y del servidor local.

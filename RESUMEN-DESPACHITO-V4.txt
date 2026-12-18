@@ -1,0 +1,177 @@
+RESUMEN — EL DESPACHITO DE ARIA v4
+=================================
+Fecha: 17 de diciembre de 2026.
+
+QUÉ SE ARREGLÓ (los tres problemas que viste probando la v3)
+--------------------------------------------------------------
+1. ARIA CON LOS BRAZOS EN CRUZ (POSE T)
+   Causa: el modelo 3D descansa con los brazos horizontales y el
+   código copiaba esa postura tal cual; nadie le bajaba los brazos.
+   Arreglo: ahora Aria tiene una pose relajada (brazos caídos a los
+   lados, codos con una flexión suave y una respiración tranquila).
+   Al andar los brazos se balancean desde ahí, al sentarse los lleva
+   hacia delante hacia la mesa, y al saludar sube el brazo derecho
+   del todo y mueve la mano. Todo con transiciones suaves, sin
+   saltos, y sin que ningún gesto la deje otra vez en cruz.
+
+2. EL CHAT NO RESPONDÍA AL ABRIR INDEX.HTML CON DOBLE CLIC
+   Causa: al abrir la página como archivo (file://), el navegador
+   bloqueaba las peticiones al servidor local (errores CORS en la
+   consola) y el chat, la memoria y la voz quedaban muertos.
+   Arreglo: el servidor ahora responde con cabeceras CORS y la
+   página habla con él en localhost:8000 también desde archivo, así
+   que el doble clic funciona igual que la dirección del servidor.
+   Y si el servidor no está arrancado, el chat muestra un aviso
+   claro ("No encuentro el servidor de Aria. Arranca
+   scripts\INICIAR_DESPACHO.bat y recarga esta página.") y reintenta
+   cada 5 segundos: en cuanto arranques el servidor, el aviso
+   desaparece y la conversación guardada se carga sola, sin
+   recargar. Si escribes sin servidor, Aria te lo dice así, sin
+   confundirlo con un fallo de Ollama (que tiene su propio mensaje).
+   Además, si la voz natural está activada pero no instalada, bajo
+   el chat aparece el aviso para ejecutar el instalador una vez.
+
+3. LA CONSOLA LLENA DE ERRORES CORS
+   Misma causa que el punto 2: queda resuelta con el arreglo
+   anterior. De paso, INICIAR_DESPACHO.bat ya no abre el navegador
+   antes de que el servidor exista: arranca el servidor en su propia
+   ventana, espera 3 segundos y después abre el despacho. Si el
+   puerto 8000 ya está en uso, el propio .bat te dice que cierres la
+   ventana vieja del servidor.
+
+HABITACIÓN MÁS GRANDE (lo que pediste después)
+------------------------------------------------
+- El despacho mide ahora 8,4 x 6,8 m (antes 6,2 x 5,2): un 77 % más
+  de suelo para que Aria se mueva. Paredes, ventana, puerta, reloj,
+  pósteres, estantería, escritorio, alfombra y lámparas están
+  recolocados con aire entre ellos.
+- Aria puede andar por toda la habitación nueva (límites, clics y
+  puntos de parada actualizados) sin atravesar paredes ni muebles.
+  De paso se corrigió un punto de parada antiguo (el de los libros)
+  que quedaba demasiado pegado a la estantería.
+- NUEVO: rincón de lectura en la esquina delantera izquierda:
+  sillón con cojín, mesita con un libro y su propia alfombra. Es un
+  punto de interés más (botón "🛋️ Lectura", o clic en el sillón):
+  Aria va hasta allí y te recomienda un libro. (No se sienta en el
+  sillón: recomienda de pie.)
+- La cámara se puede alejar más y la vista cenital sube más alto,
+  para ver la habitación entera.
+
+Todo lo de la v3 sigue igual: memoria visible y resumen a largo
+plazo, voz natural Elvira con caché, quiz, Pomodoro, día/noche,
+sentarse, pensar, saludar y el resto de gestos.
+
+ARCHIVOS DE ESTE ZIP (solo los cambiados) — DÓNDE VA CADA UNO
+---------------------------------------------------------------
+Copia el contenido dentro de D:\11 ni lo se\amigo-virtual\amigo-virtual\
+(la carpeta que ya tiene backend\, cara\, vrm\, web\ y despacho\):
+
+- despacho\index.html ............ SUSTITUIR el que hay en despacho\
+- despacho\README-DESPACHO.md .... SUSTITUIR el que hay en despacho\
+- backend\app.py ................. SUSTITUIR el que hay en backend\
+- scripts\INICIAR_DESPACHO.bat ... SUSTITUIR el que hay en scripts\
+- RESUMEN-DESPACHITO-V4.txt ...... este archivo (no hace falta copiarlo)
+
+No cambia nada de cara\, web\, vrm\ ni scripts\INSTALAR_VOZ_EDGE.bat.
+Tu memoria guardada (memoria\memoria.db) y la caché de voz se
+conservan tal cual.
+
+CÓMO ARRANCAR
+--------------
+1. Doble clic en scripts\INICIAR_DESPACHO.bat: arranca el servidor
+   en su ventana y abre el despacho en el navegador
+   (http://localhost:8000/despacho/).
+2. También vale abrir despacho\index.html con doble clic, siempre
+   que el servidor esté arrancado (paso 1). Si no lo está, verás el
+   aviso y se conectará solo en cuanto lo arranques.
+
+QUÉ SE HA COMPROBADO (aquí, sin navegador)
+--------------------------------------------
+- Sintaxis del JavaScript del despacho: OK (node --check).
+  backend/app.py compila: OK.
+- Servidor real levantado y probado con curl:
+  - OPTIONS /api/chat con Origin: null (lo que hace el navegador
+    desde file://) -> 204 con las tres cabeceras CORS.
+  - GET /api/estado -> {"ok": true, "voz_natural": false,
+    "modelo": ...} con cabeceras CORS (false porque aquí no está
+    instalado edge-tts: es lo correcto).
+  - POST /api/chat con Origin: null -> llega al servidor y devuelve
+    el error elegante de Ollama ("error": "ollama") con CORS.
+  - /api/historial y /api/voz llevan cabeceras CORS; /api/voz sin
+    edge-tts responde el 503 limpio de la v3.
+  - Regresión v3: el historial devuelve los mensajes en orden
+    (antiguos primero), el aviso de "Ollama no responde" no entra
+    en el historial visible, y "Olvidar conversación" lo deja vacío.
+  - La página /despacho/ se sirve (200) y también lleva CORS.
+- Postura: prueba automática sobre el código real de la v4 (17
+  comprobaciones, todas OK): en reposo ambos brazos caen 1,15 rad
+  desde la cruz con los codos flexionados; el saludo sube el brazo
+  derecho hasta arriba del todo (igual que el final del saludo de
+  la v3) y al terminar vuelve a la pose relajada sin pasar por la
+  cruz; andando los brazos se balancean con los brazos caídos;
+  sentada lleva hombros y antebrazos hacia delante. Ya no queda
+  ningún camino de código que copie la pose T a los brazos.
+- Habitación: prueba automática sobre las constantes reales (27
+  comprobaciones, todas OK): los clics en las esquinas se recortan
+  dentro de la habitación nueva; los cinco puntos de parada
+  (pizarra, libros, ordenador, ventana y lectura) y el de la silla
+  están dentro de los límites y fuera de los muebles, con margen
+  para llegar; y una simulación de paseo confirma que Aria llega
+  andando a cada punto desde el centro. Las constantes viejas de
+  la habitación pequeña ya no están en el código.
+- Ninguna función de la v3 se ha quitado: historial y saludo con
+  memoria, olvidar conversación, voz natural, quiz, Pomodoro,
+  día/noche, sentarse, pensar y saludar siguen en su sitio.
+
+QUÉ NO SE HA PODIDO PROBAR (hay que probarlo en tu PC, Jose)
+-------------------------------------------------------------
+- El 3D no se puede ver renderizado aquí: la postura y la
+  habitación están comprobadas por números y simulación, pero los
+  ojos los pones tú. Comprueba:
+  - En reposo, Aria tiene los brazos caídos a los lados (sin cruz),
+    con una respiración suave.
+  - Al saludar (botón 👋), el brazo derecho sube del todo y la mano
+    se mueve; al terminar, el brazo baja suave.
+  - Sentada en la silla, los brazos quedan naturales, hacia la mesa.
+  - Aria usa toda la habitación nueva sin atravesar paredes ni
+    muebles; la pizarra, los libros, el ordenador, la ventana y el
+    nuevo rincón de lectura funcionan; la cámara se aleja lo
+    bastante para verlo todo (y la vista cenital también).
+- El doble clic: abre despacho\index.html como archivo con el
+  servidor arrancado y escribe "hola": debe responder. Y con el
+  servidor parado debe salir el aviso amarillo; arranca entonces
+  INICIAR_DESPACHO.bat y el aviso debe desaparecer solo en unos
+  segundos, cargándose tu conversación anterior.
+- La voz Elvira tras el instalador (como en la v3): aquí la red
+  sigue sin llegar al servicio de voz de Microsoft, así que la
+  síntesis real se prueba en tu PC. Comprueba que suene Elvira,
+  que la boca se mueva al ritmo, y que al repetir una frase suene
+  al instante (caché). Si aún no ejecutaste
+  scripts\INSTALAR_VOZ_EDGE.bat, ahora verás el aviso bajo el chat.
+- La memoria: charla unos 16 mensajes, cierra y vuelve a abrir;
+  Aria debería saludarte recordando lo último que le dijiste.
+- El modelo sigue siendo el de ejemplo, no la guerrera azul: para
+  eso hace falta tu aria.vrm de VRoid Studio (el README lo
+  explica). La pose relajada usa los huesos normalizados, así que
+  funcionará también con tu modelo; si con él los brazos quedan un
+  poco altos o bajos, se ajusta con un solo número: díselo a Ren.
+
+FUENTES Y RIESGO
+----------------
+- Este parche no descarga nada nuevo: solo archivos de texto
+  revisables (HTML/Python/.bat), como siempre. La voz natural sigue
+  siendo el paquete oficial "edge-tts" de PyPI de la v3 (sin .exe
+  ni cracks; la síntesis usa el servicio de voz en línea de
+  Microsoft solo con el texto de la frase, y el audio queda en tu
+  PC). Las cabeceras CORS solo permiten que tu propio navegador
+  hable con tu servidor local en tu PC: el servidor sigue
+  escuchando solo en localhost, nada se abre a internet.
+- La memoria y el resumen viven solo en tu PC
+  (memoria\memoria.db): nada de lo que escribes sale del PC.
+  Pásale el antivirus al zip por costumbre.
+
+TAMBIÉN EN GITHUB
+-----------------
+Repositorio privado gustarestudiar7-del/Lugar-de-Aria, rama main:
+estos mismos archivos, en un commit nuevo (lo sube Ren al
+entregarte el parche).

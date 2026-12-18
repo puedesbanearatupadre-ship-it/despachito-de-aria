@@ -1,0 +1,131 @@
+RESUMEN — EL DESPACHITO DE ARIA v3
+=================================
+Fecha: 17 de diciembre de 2026.
+
+QUÉ AÑADE ESTA VERSIÓN (todo lo de la v2 sigue igual)
+------------------------------------------------------
+MEMORIA PERMANENTE Y VISIBLE
+- Al abrir el despachito, el chat muestra la conversación anterior
+  (los últimos 30 mensajes, con su fecha y hora) bajo el separador
+  "— Conversación anterior —".
+- El saludo de Aria retoma la última charla: te dice cuándo hablasteis
+  por última vez ("ayer a las 21:14") y te cita lo último que le
+  dijiste, por si queréis seguir por ahí.
+- Resumen a largo plazo: cada 16 mensajes nuevos, el servidor pide a
+  Ollama que actualice un resumen breve de vuestras conversaciones
+  (datos tuyos y temas hablados) y Aria lo usa al responder. Así
+  recuerda cosas de charlas antiguas aunque ya no salgan en pantalla.
+  Se genera en segundo plano, sin frenar el chat. Todo queda en tu PC
+  (memoria\memoria.db), nada sale a internet.
+- Botón "🧹 Olvidar conversación" (bajo el chat): borra el historial
+  y el resumen, con confirmación. Empezáis de cero.
+- El contador "mensajes en esta sesión" sigue contando solo los
+  mensajes nuevos de cada visita, no el historial.
+
+VOZ NATURAL (edge-tts)
+- Aria habla con la voz es-ES-ElviraNeural, mucho más natural que la
+  del navegador. La boca se mueve al ritmo de la voz, como antes.
+- Cada frase se sintetiza una vez y queda guardada en
+  memoria\voz-cache\: al repetirla suena al instante y sin internet.
+- Botón "🔊 Voz natural: sí/no" bajo el chat para apagarla (recuerda
+  tu elección). Si la voz natural no está instalada o no hay
+  internet, Aria usa automáticamente la voz del navegador, como en
+  la v2: nada se rompe.
+- Las etiquetas de expresión ([guiño], [sonríe]…) no se leen en voz
+  alta, como hasta ahora.
+- El micrófono (dictado) no cambia.
+
+ARCHIVOS DE ESTE ZIP (solo los cambiados) — DÓNDE VA CADA UNO
+---------------------------------------------------------------
+Copia el contenido dentro de D:\11 ni lo se\amigo-virtual\amigo-virtual\
+(la carpeta que ya tiene backend\, cara\, vrm\, web\ y despacho\):
+
+- despacho\index.html ............ SUSTITUIR el que hay en despacho\
+- despacho\README-DESPACHO.md .... SUSTITUIR el que hay en despacho\
+- backend\app.py ................. SUSTITUIR el que hay en backend\
+- scripts\INSTALAR_VOZ_EDGE.bat .. NUEVO: copiar a scripts\
+- RESUMEN-DESPACHITO-V3.txt ...... este archivo (no hace falta copiarlo)
+
+No cambia nada de cara\, web\, vrm\ ni scripts\INICIAR_DESPACHO.bat.
+Tu memoria guardada (memoria\memoria.db) se conserva tal cual: la v3
+la lee y la amplía sola, sin borrar nada. La carpeta de la caché de
+voz (memoria\voz-cache\) se crea sola la primera vez que Aria hable
+con la voz natural.
+
+CÓMO ARRANCAR
+--------------
+1. (Solo la primera vez, para la voz natural) doble clic en
+   scripts\INSTALAR_VOZ_EDGE.bat y espera a que termine.
+2. Doble clic en scripts\INICIAR_DESPACHO.bat y abre
+   http://localhost:8000/despacho/ (se abre solo).
+
+Sin el paso 1 todo funciona igual, pero con la voz del navegador.
+
+QUÉ SE HA COMPROBADO (aquí, sin navegador)
+--------------------------------------------
+- Sintaxis del JavaScript del despacho: OK (node --check).
+- backend/app.py compila: OK.
+- Servidor real levantado con un Ollama simulado: /despacho/ -> 200,
+  / -> 200, /vrm/ -> 200 (la web y la demo 3D siguen intactas, y el
+  modo vrm del chat sigue pidiendo etiquetas de expresión).
+- Historial: vacío al empezar; tras charlar devuelve los turnos en
+  orden (Jose, Aria) con fechas; el límite n funciona.
+- Resumen: se genera al llegar a 16 turnos nuevos y otra vez a los
+  32; entra en el prompt del siguiente chat (comprobado en la
+  petición que recibió el Ollama simulado); no se regenera antes de
+  tiempo; y tras "Olvidar conversación" no se dispara con un solo
+  intercambio.
+- Borrar: historial y resumen quedan vacíos y la numeración de
+  turnos vuelve a cero.
+- Sin Ollama: /api/chat devuelve el mismo error elegante de la v2
+  ("error": "ollama") y ese aviso no se muestra en el historial
+  visible (no es algo que Aria haya dicho de verdad).
+- Voz: sin edge-tts instalado, /api/voz responde un error JSON
+  limpio (503) y el despachito cae a la voz del navegador. Con
+  edge-tts instalado pero sin poder sintetizar (la red de esta
+  máquina bloquea el servicio de voz de Microsoft), responde el
+  mismo error limpio y no deja archivos temporales en la caché. La
+  caché se probó sembrando un MP3: se sirve tal cual (audio/mpeg) y
+  las etiquetas [guiño] no cambian la frase cacheada.
+- Ninguna función de la v2 se ha quitado: reloj, día/noche,
+  sentarse, pensar, vista cenital, quiz, Pomodoro, ayuda, pantalla
+  de carga, pad táctil, chips, contador y posición guardada siguen
+  en su sitio (solo se han sustituido las líneas de la voz, el
+  saludo inicial y dos textos de ayuda).
+
+QUÉ NO SE HA PODIDO PROBAR (hay que probarlo en tu PC, Jose)
+-------------------------------------------------------------
+- La síntesis real de la voz natural: la red de esta máquina no
+  llega al servicio de voz de Microsoft, así que no he podido oír
+  un MP3 de verdad. En tu PC, con internet normal, debería sonar a
+  la primera frase nueva. Comprueba: que suene la voz Elvira, que
+  la boca se mueva al ritmo, que al repetir una frase suene al
+  instante (caché), y que el botón "Voz natural: no" la apague.
+- El 3D sigue sin verse renderizado aquí (igual que en la v2): el
+  historial y el saludo con memoria hay que verlos en tu navegador.
+- El resumen real con tu modelo de Ollama (aquí se probó con un
+  Ollama simulado): charla un rato (unos 16 mensajes entre los dos),
+  cierra y vuelve a abrir; Aria debería saludarte recordando lo
+  último que le dijiste.
+- El modelo sigue siendo el de ejemplo, no la guerrera azul: para
+  eso hace falta tu aria.vrm de VRoid Studio (el README lo explica).
+
+FUENTES Y RIESGO
+----------------
+- Voz natural: paquete oficial "edge-tts" de PyPI
+  (https://pypi.org/project/edge-tts/), se instala con pip, sin
+  .exe ni cracks. La síntesis usa el servicio de voz en línea de
+  Microsoft: la frase que Aria va a decir sale a internet la
+  primera vez (solo el texto de esa frase, nada más) y el audio
+  queda guardado en tu PC. Sin internet o sin instalar, todo
+  funciona con la voz del navegador como en la v2.
+- El resto: solo archivos de texto revisables (HTML/Python/.bat),
+  como siempre. La memoria y el resumen viven solo en tu PC
+  (memoria\memoria.db): nada de lo que escribes sale del PC.
+  Pásale el antivirus al zip por costumbre.
+
+TAMBIÉN EN GITHUB
+-----------------
+Repositorio privado gustarestudiar7-del/Lugar-de-Aria, rama main:
+estos mismos archivos, en un commit nuevo (lo sube Ren al
+entregarte el parche).

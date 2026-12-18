@@ -1,0 +1,104 @@
+RESUMEN — EL DESPACHITO DE ARIA v2
+=================================
+Fecha: 11 de diciembre de 2026.
+
+QUÉ AÑADE ESTA VERSIÓN (todo lo de la v1 sigue igual)
+------------------------------------------------------
+VIDA EN LA OFICINA
+- Reloj de pared con la hora real (se actualiza cada segundo).
+- Botón día/noche: cambia la luz, las lámparas y el cielo. Al abrir, el
+  modo es automático según la hora (día 7:00-20:00, noche el resto).
+- Taza de café con vapor animado.
+- Estantería con libros inclinados, de grosor y color variados, y una pila
+  de libros tumbados encima.
+- Dos pósteres más: "POCO A POCO / SE LLEGA / LEJOS" y "HOY APRENDO /
+  MAÑANA / RECUERDO".
+- Cielo de la ventana según la hora real: día, atardecer (18:00-20:00) y
+  noche con luna y estrellas. El comentario de la ventana también cambia
+  según sea mañana, tarde o noche.
+
+ARIA: MÁS ANIMACIONES
+- Sentarse en la silla del escritorio (botón 🪑; pulsa de nuevo para
+  levantarse; sentada no anda).
+- Pensar (botón 🤔): ladea la cabeza y mira arriba 3 segundos.
+- Al llegar a un hotspot gira suavemente y se queda mirándolo de frente.
+
+CÁMARA
+- Zoom con la rueda del ratón.
+- Vista cenital (botón 🔝 Vista arriba; pulsa de nuevo para volver).
+- Seguimiento suave de Aria (ya estaba, se mantiene).
+
+CHAT MEJORADO
+- Chips de sugerencias rápidas (el chip "Hazme un quiz" abre el quiz).
+- Indicador animado "Aria está pensando…" y botones bloqueados mientras
+  piensa.
+- Contador de mensajes de la sesión.
+- Errores claros: si Ollama no responde te dice cómo arrancarlo; si el
+  servidor no está en marcha te dice que arranques el .bat.
+- Saludo según la hora real (buenos días / buenas tardes / buenas noches).
+- La posición de Aria se guarda y se restaura al volver a abrir.
+
+MODO ESTUDIO
+- Quiz de ESO: mates, lengua e inglés (15 preguntas, 5 por materia), con
+  marcador y corrección cariñosa por voz y en el chat.
+- Pomodoro: 25 min estudio / 5 min descanso, cambio de fase automático,
+  Aria lo anuncia por voz.
+
+AYUDA, CARGA Y MÓVIL
+- Botón ❓ Ayuda con todos los controles y atajos.
+- Pantalla de carga que se quita cuando Aria está lista; si el modelo no
+  carga, muestra el error y un botón Reintentar.
+- Pad de flechas en pantalla para andar desde el móvil (solo en táctil).
+
+ARCHIVOS DE ESTE ZIP (solo los cambiados) — DÓNDE VA CADA UNO
+---------------------------------------------------------------
+Copia el contenido dentro de D:\11 ni lo se\amigo-virtual\amigo-virtual\
+(la carpeta que ya tiene backend\, cara\, vrm\, web\ y despacho\):
+
+- despacho\index.html ............ SUSTITUIR el que hay en despacho\
+- despacho\README-DESPACHO.md .... SUSTITUIR el que hay en despacho\
+- backend\app.py ................. SUSTITUIR el que hay en backend\
+- RESUMEN-DESPACHITO-V2.txt ...... este archivo (no hace falta copiarlo)
+
+No cambia nada de cara\ ni de scripts\ (INICIAR_DESPACHO.bat sigue igual).
+
+CÓMO ARRANCAR
+--------------
+Doble clic en scripts\INICIAR_DESPACHO.bat y abre
+http://localhost:8000/despacho/ (se abre solo).
+
+QUÉ SE HA COMPROBADO (aquí, sin navegador)
+--------------------------------------------
+- Sintaxis del JavaScript del despacho: OK (node --check).
+- backend/app.py compila: OK.
+- Servidor real levantado: /despacho/ -> 200, / -> 200,
+  /api/chat sin Ollama -> error elegante con "error": "ollama".
+- Librerías y modelo (three.js, three-vrm, VRM de ejemplo): 200 en
+  jsDelivr y GitHub oficial.
+- Sin ids duplicados en la página; todos los botones y paneles nuevos
+  están en su sitio.
+
+QUÉ NO SE HA PODIDO PROBAR (hay que probarlo en tu PC, Jose)
+-------------------------------------------------------------
+- No hay navegador en esta máquina: el 3D NO se ha visto renderizado.
+  Hay que comprobar en tu PC: que el reloj, los pósteres y el vapor se
+  ven bien colocados; que al sentarse las piernas se doblan hacia el
+  lado correcto (si se doblan al revés, dímelo y se invierte el giro);
+  que la vista cenital y el pad táctil van bien.
+- El chat real con Ollama no se probó en vivo (aquí no hay Ollama):
+  solo el camino de error.
+- El modelo sigue siendo el de ejemplo, no la guerrera azul: para eso
+  hace falta tu aria.vrm de VRoid Studio (el README lo explica).
+
+FUENTES Y RIESGO
+----------------
+No se descargó nada: solo archivos de texto revisables (HTML/Python).
+Lo único que descarga el navegador al abrir la página son las librerías
+y el modelo de ejemplo de jsDelivr y GitHub oficial (pixiv/three-vrm),
+las mismas fuentes que la demo VRM que ya tienes. Pásale el antivirus
+al zip por costumbre.
+
+TAMBIÉN EN GITHUB
+-----------------
+Repositorio privado gustarestudiar7-del/Lugar-de-Aria, rama main:
+los mismos archivos de este zip, subidos en un commit nuevo.

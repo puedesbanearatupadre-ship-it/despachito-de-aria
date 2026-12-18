@@ -1,0 +1,22 @@
+avatar:
+  cara: assets/aria-cara.png
+  cuerpo_guardado_para_despues: assets/aria-cuerpo.png
+modelo_ollama: qwen2.5:7b-instruct
+nombre: Aria
+idioma: es
+voz:
+  motor: piper
+  modelo: es_ES-davefx-medium
+  alternativa_navegador: voz femenina española del sistema
+cara_musetalk:
+  version: "1.5"
+  use_float16: true
+  fps: 25
+  bbox_shift: 0
+  extra_margin: 10
+  puerto: 7861
+  vram_esperada_gb: 3-4
+  nota: Ollama en CPU/RAM para dejar la GPU libre a MuseTalk
+prueba:
+  frase: Hola, soy Aria
+  duracion_segundos: 5

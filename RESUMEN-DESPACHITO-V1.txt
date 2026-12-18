@@ -1,0 +1,70 @@
+RESUMEN — El despachito de Aria v1 (parche)
+=============================================
+
+QUÉ ES
+-------
+Una oficina 3D en el navegador donde Aria anda, mira, parpadea y habla en
+directo. Es la fase del cuerpo 3D (la cara de MuseTalk de la carpeta cara/
+NO se toca, sigue igual). Reutiliza el mismo avatar VRM y el mismo cerebro
+local (Ollama) que la demo VRM.
+
+QUÉ HACE ARIA EN EL DESPACHO
+-----------------------------
+- Anda con WASD o flechas, o haciendo clic en el suelo (va sola hasta allí).
+  No atraviesa los muebles ni se sale de la habitación.
+- Parpadea, respira, mueve la cabeza mirando a los lados y te sigue con la
+  mirada. Al andar mueve piernas y brazos.
+- Puntos de interés (botones, etiquetas flotantes o clic en el objeto):
+  📋 Pizarra: va hasta ella y escribe un consejo de estudio en la pizarra.
+  📚 Libros: va a la estantería y recomienda un tema para estudiar hoy.
+  💻 Ordenador: se pone delante y te invita a charlar.
+  🪟 Ventana: mira por la ventana y comenta el día.
+- Chat por texto y por voz (🎤), igual que la demo VRM: responde en segundos
+  y mueve la boca al hablar. Botones de guiñar, sonreír y saludar.
+
+DÓNDE VA CADA ARCHIVO (en tu PC, dentro de
+D:\11 ni lo se\amigo-virtual\amigo-virtual\)
+---------------------------------------------------------------
+despacho/index.html              -> amigo-virtual\despacho\index.html (nuevo)
+despacho/README-DESPACHO.md     -> amigo-virtual\despacho\README-DESPACHO.md (nuevo)
+backend/app.py                   -> amigo-virtual\backend\app.py (SUSTITUIR: solo añade la ruta /despacho/)
+scripts/INICIAR_DESPACHO.bat    -> amigo-virtual\scripts\INICIAR_DESPACHO.bat (nuevo)
+RESUMEN-DESPACHITO-V1.txt        -> (este archivo, no hace falta copiarlo)
+
+CÓMO ARRANCARLO
+---------------
+1. Copia los archivos a su sitio (arriba).
+2. Arranca Ollama (si no está ya en marcha).
+3. Doble clic en scripts\INICIAR_DESPACHO.bat
+   (o el INICIAR.bat de siempre y luego abre http://localhost:8000/despacho/)
+4. En el navegador: http://localhost:8000/despacho/
+
+La primera vez hace falta internet: el modelo 3D y las librerías se descargan
+de jsDelivr/GitHub (fuentes oficiales, las mismas que la demo VRM). El
+cerebro (Ollama) es local: nada de lo que escribes sale del PC.
+
+EL MODELO 3D (IMPORTANTE)
+--------------------------
+De momento usa el MISMO modelo de ejemplo oficial que la demo VRM
+(VRM1_Constraint_Twist_Sample.vrm, del repo oficial pixiv/three-vrm).
+NO es todavía la guerrera azul. Para poner tu Aria: hazla en VRoid Studio
+(gratis, https://vroid.com/studio — solo de su web oficial), expórtala como
+VRM y copia el archivo aria.vrm en la carpeta despacho/; luego cambia en
+despacho/index.html la línea MODEL_URL por './aria.vrm'. También vale el
+botón "Probar mi .vrm" de la propia página, sin tocar código.
+
+QUÉ NO HACE TODAVÍA
+--------------------
+- La puerta no se abre (decoración).
+- Aria no se sienta ni coge libros (anda y se para delante).
+- La voz es la del navegador; la voz edge-tts (ElviraNeural) de la cara es
+  otro sistema y no está conectada aquí todavía.
+
+SEGURIDAD
+---------
+No se ha descargado NADA en este parche: no hay .exe, ni modelos, ni
+programas nuevos. Todo el código es texto (HTML/Python/.bat) revisable.
+Las únicas descargas las hace el navegador al abrir la página, desde
+jsDelivr y GitHub (pixiv/three-vrm), las mismas fuentes oficiales que la
+demo VRM que ya tienes. Pásale el antivirus al zip como a todo, por
+costumbre, pero no hay nada que instalar.

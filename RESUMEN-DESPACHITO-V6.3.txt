@@ -1,0 +1,98 @@
+DESPACHITO DE ARIA v6.3 — CASAS GRANDES, PINCHI APARTADO, POZO CON
+HISTORIA, MINIMAPA CON M, BOTONES EN SU SITIO Y CHICOS DE VERDAD
+================================================================
+
+QUÉ SE CORRIGIÓ
+---------------
+Jose probó la v6.2 y señaló cinco cosas. Las cinco están hechas:
+
+1. LAS CASAS DE LOS NUEVE VECINOS SON GRANDES POR DENTRO.
+   Los interiores pasan de 10,4 x 8,4 m a 14 x 11 m, con techo de
+   3,8 m, muebles redistribuidos en zonas y cámara adaptada.
+   La casa de Aria queda exactamente como estaba.
+
+2. LA CASA DE PINCHI YA NO ESTÁ EN EL CAMINO.
+   Se ha movido al lado sur, donde hay más espacio. El muro queda
+   a 10,60 m del eje del camino y la valla/seto a 9,63 m. Los
+   árboles que estorbaban se han recolocado. Puerta, interior,
+   rutas y mapa se mueven con la casa.
+
+3. LOS SIETE VECINOS MASCULINOS USAN UN MODELO MASCULINO.
+   Nada de reforzar el modelo femenino: Izan, Edu, Leo, Popi,
+   Pinchi, Don Mariano y Andrew usan HairSample_Male, modelo
+   masculino de VRoid/pixiv con licencia CC0 (gratuito, verificado
+   en la FAQ oficial de VRoid y en los metadatos del archivo).
+   Aria, Susi y Sabina conservan su modelo actual. El pelo y la
+   ropa se tiñen por personaje; Popi sigue calvo, Pinchi con su
+   coleta e Izan con sus rizos.
+
+4. EL POZO TIENE UNA ESCENA DE HISTORIA.
+   Pulsa el pozo o acércate y usa «Mirar el pozo». Aria va hasta
+   él, el cubo baja y sube con una cinta azul mojada atada con un
+   nudo de tres vueltas, suena una campana lejana y Aria cuenta
+   que en Valdaria dicen que el pozo devuelve lo que el pueblo
+   olvida. Es un gancho abierto para la historia. Se puede
+   repetir y terminar con «Terminar escena» o andando.
+
+5. MINIMAPA SIEMPRE VISIBLE Y BOTONES EN SU SITIO.
+   Arriba a la derecha hay un minimapa con Aria en vivo. La tecla
+   M abre y cierra el mapa grande (también pulsando el minimapa).
+   Pizarra, Libros, Ordenador, Ventana, Lectura, Sentarse, Quiz
+   y Pomodoro solo aparecen dentro de la casa de Aria. «Entrar»
+   solo cerca de su puerta y «Aldea» solo cerca de casa, al
+   principio del camino. Fuera de su sitio, los botones no se
+   ven y no ocupan espacio. Gestos sigue como desplegable.
+
+CÓMO PROBARLO
+-------------
+1. Cierra la ventana antigua del servidor si la tuvieras abierta.
+2. Copia los archivos del parche a su sitio:
+   - despacho\index.html       -> amigo-virtual\despacho\index.html
+   - despacho\README-DESPACHO.md -> amigo-virtual\despacho\
+   - backend\personajes.json   -> amigo-virtual\backend\
+   (backend\app.py no cambia. Tu memoria y tus charlas guardadas
+   no se tocan.)
+3. Doble clic en scripts\ARRANCAR_ARIA.bat. La primera vez se
+   descarga el modelo masculino gratuito (unos 18 MB, CC0) desde
+   GitHub/jsDelivr, igual que ya se descargaba el modelo actual.
+4. Prueba en este orden:
+   - En casa: deben verse Pizarra, Libros, Ordenador, Ventana,
+     Lectura, Quiz y Pomodoro, y el minimapa en la esquina.
+   - Sal y aléjate: esos botones deben desaparecer. En la plaza
+     no deben salir ni «Entrar» ni «Aldea».
+   - Pulsa M: mapa grande. Pulsa M otra vez: se cierra.
+   - Ve por el camino: la casa de Pinchi ya no debe estorbar.
+   - Entra en varias casas: salas grandes y los siete chicos con
+     modelo masculino. Habla con alguno.
+   - En la plaza, pulsa el pozo y mira la escena.
+
+QUÉ SE VERIFICÓ
+---------------
+- Sintaxis del juego y personajes.json válidos.
+- Geometría y rutas: las 9 salas contienen puerta, aldeano y
+  punto de charla; los paseos puerta-aldeano llegan en las 9;
+  rutas a todas las puertas y al pozo libres; Pinchi medido lejos
+  del camino; mapa y minimapa cuadran con el mundo.
+- Simulación con el código, las librerías y los dos modelos
+  reales: 9/9 vecinos, los 7 masculinos con el modelo nuevo y
+  ninguno de repuesto, Susi y Sabina intactas, parpadeo y boca
+  en los 7; botones correctos en casa, puerta, plaza y casa de
+  Pinchi; M y minimapa alternan el mapa; el pozo dispara su
+  escena y termina limpio; entrar y salir de casa de Pinchi bien.
+- Si el modelo masculino no se pudiera descargar, cada vecino
+  aparece igualmente como personaje de repuesto: nunca se queda
+  la aldea sin vecinos.
+
+QUÉ MIRAR TÚ (Jose)
+-------------------
+Lo que solo tus ojos pueden juzgar en tu PC:
+1. Que los siete se vean CHICOS de verdad con el modelo nuevo,
+   y si alguno necesita ajuste de pelo, barba o tamaño, dime
+   quién.
+2. Que las salas se sientan grandes y cómodas.
+3. Que el camino pase libre, sin la casa de Pinchi encima.
+4. Que el minimapa se vea bien en su esquina y la M abra el
+   mapa grande.
+5. Que fuera de casa no salgan los botones de dentro, ni Quiz
+   ni Pomodoro.
+6. Que la escena del pozo te guste y se entienda.

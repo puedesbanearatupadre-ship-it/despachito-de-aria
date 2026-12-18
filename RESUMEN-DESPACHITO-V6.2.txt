@@ -1,0 +1,194 @@
+DESPACHITO DE ARIA v6.2 — SALAS AMPLIAS, CHICOS DE VERDAD, CAMINO
+DESPEJADO, MAPA DE VALDARIA Y CÁMARA QUE NO PELEA CON TU ZOOM
+================================================================
+
+QUÉ SE CORRIGIÓ
+---------------
+Jose probó la v6.1 y señaló seis cosas. Las seis están arregladas:
+
+1. LAS SALAS YA NO SON UN CUCHITRIL. Dentro de cada casa hay ahora
+   una sala amplia de 10,4 × 8,4 m con el techo a 3,2 m, sin guardar
+   proporción con el exterior (como pediste: por dentro, como un
+   palacio). Los muebles están repartidos en zonas —chimenea u horno
+   en una esquina, mesa con sillas en otra, cama en otra y el atrezo
+   de cada vecino en su sitio— con una alfombra grande en el centro
+   y mucho espacio libre para andar. Aria entra por la puerta, el
+   aldeano espera en su zona y hay sitio de sobra para colocarse
+   frente a él y hablar. La cámara dentro puede alejarse hasta
+   8,5 m sin atravesar las paredes.
+
+2. LOS ALDEANOS MASCULINOS SON CHICOS. El modelo base es de chica
+   con pelo largo, y eso se notaba (Izan y Edu parecían chicas).
+   Ahora, en los siete masculinos:
+   - El pelo largo del modelo se oculta y cada uno lleva pelo corto
+     hecho a medida: Izan, rizos cortos castaños (16 rizos, frente
+     despejada); Edu, pelo corto oscuro y sus gafas; Leo, pelo corto
+     con el tupé un poco más largo; Popi, calvo y con barba; Pinchi,
+     pelo corto recogido en coleta baja y barba larga; Don Mariano,
+     pelo blanco a los lados y barba blanca (se le ha puesto la barba
+     que le faltaba); Andrew, pelo corto oscuro y barba cerrada.
+   - Silueta de chico: cuello más grueso, cabeza un poco más ancha,
+     hombros anchos, pecho ancho y plano, brazos más gruesos y
+     cadera más estrecha. Los caballeros son más esbeltos que Popi y
+     Andrew, pero con los hombros anchos igual.
+   - Ropa que se lee masculina: peto de acero con franja de color y
+     hombreras en los tres caballeros, pantalones oscuros y botas en
+     todos, cinturón con hebilla, y los monjes con su hábito y su
+     cinturón de cuerda pero con los hombros anchos (ya no parecen
+     vestidos).
+   Susi y Sabina no cambian: conservan su pelo largo y su aspecto.
+   Un aviso honesto: el modelo base sigue siendo el mismo, así que
+   la cara es la del modelo de ejemplo; el pelo, la silueta y la
+   ropa son lo que ahora dice «chico». Si alguno te sigue pareciendo
+   chica, dímelo por nombre y le doy otra pasada más fuerte.
+
+3. EL CAMINO YA NO ATRAVIESA NADA. La casa de Pinchi estaba
+   demasiado cerca del camino de tierra y una valla lo cruzaba. La
+   casa de Pinchi se ha apartado (con su puerta, su interior, su
+   sitio en las rutas y su posición en el mapa, todo a la vez), la
+   valla de su casa se ha rehecho en dos tramos con hueco de puerta
+   frente a su entrada, la de Don Mariano también tiene su hueco, y
+   un árbol y un farol que estorbaban se han movido. Comprobado por
+   medición: el punto del camino más cercano a una casa queda a
+   3,27 m (la de Pinchi; las demás, a 4,7 m o más) y a 2,63 m de la
+   valla más cercana. Aria puede ir de su puerta a la plaza y de la
+   plaza a cada puerta sin que nada le corte el paso.
+
+4. LOS BOTONES DE DENTRO SOLO SALEN EN CASA. Estando en la plaza
+   ya no aparecen Pizarra, Libros, Ordenador, Ventana, Lectura ni
+   Sentarse, ni las etiquetas flotantes: solo se ven cuando Aria
+   está dentro de su casa, y fuera no hay forma de que la manden de
+   vuelta. La puerta (Entrar/Salir/Aldea), el mapa, los gestos, el
+   quiz, el pomodoro y el chat siguen disponibles como siempre. La
+   Ayuda lo explica igual.
+
+5. MAPA DE VALDARIA (nuevo). Botón «🗺️ Mapa» en la barra: se abre
+   un pergamino con la aldea entera vista desde arriba —la casa de
+   Aria, las 9 casas con su tejado, su punto de color y el nombre
+   de cada vecino, la plaza con su pozo, el camino de tierra, el
+   bosque, las vallas, los faroles y el letrero—, con brújula (la N
+   hacia arriba), escala de 10 m y leyenda. El punto de Aria se
+   mueve en directo y marca hacia dónde mira. Pulsando una casa, la
+   plaza o la casa de Aria, el mapa se cierra y Aria va andando
+   hasta esa puerta (no entra sola: al llegar te saldrá el botón
+   Entrar, como siempre). Se cierra con la ✕, con Esc o pulsando
+   fuera. IMPORTANTE para el futuro: el mapa NO es un dibujo fijo;
+   se dibuja cada vez desde los mismos datos que construyen el
+   mundo 3D (casas, camino, árboles, vallas, faroles). Si en una
+   versión futura la aldea crece o cambia, el mapa se actualiza
+   solo, sin tocarlo.
+
+6. LA CÁMARA YA NO PELEA CONTIGO. El fallo: al seguir a Aria solo
+   se movía el punto de mira y no la cámara, así que la distancia
+   cambiaba sola y tu zoom «se reactivaba»; además, al cruzar
+   puertas la distancia se recortaba de golpe. Ahora la cámara y su
+   punto de mira se mueven juntos, con el mismo desplazamiento:
+   tu distancia y tu ángulo se conservan siempre mientras Aria
+   anda (con clic o con WASD, dentro y fuera). Al cruzar una puerta
+   conservas tu encuadre y la distancia se ajusta suavemente al
+   sitio nuevo (dentro de las casas, hasta 8,5 m), sin saltos ni
+   reinicios de zoom. La cámara no baja del suelo ni atraviesa las
+   paredes de las salas. Y al salir de la vista cenital vuelves a
+   tu encuadre anterior, sobre Aria esté donde esté.
+
+Todo lo demás sigue igual: las 9 casas visitables con su botón
+Hablar, las charlas con voz y memoria de cada aldeano, la pizarra,
+la memoria de Aria, la barra compacta, el día/noche y el filtro
+que impide que Aria imite errores de Ollama. El servidor
+(backend/app.py) no cambia en esta versión.
+
+CÓMO PROBARLO
+-------------
+1. Cierra la ventana antigua del servidor si la tuvieras abierta.
+2. Copia los archivos del parche a su sitio:
+   - despacho\index.html  ->  amigo-virtual\despacho\index.html
+   - despacho\README-DESPACHO.md  ->  amigo-virtual\despacho\
+   - backend\personajes.json  ->  amigo-virtual\backend\
+   (app.py no cambia: no hay que copiar nada más. Tu memoria y tus
+   charlas guardadas no se tocan.)
+3. Doble clic en scripts\ARRANCAR_ARIA.bat (o en tu acceso directo
+   «Aria - Despachito») y espera a que abra el navegador.
+4. Prueba en este orden:
+   - Sal de casa (botón Aldea) y mira los botones: fuera NO deben
+     salir Pizarra/Libros/Ordenador/Ventana/Lectura.
+   - Al salir, no toques el zoom: la cámara debe seguir a Aria sin
+     que tengas que acercar ni alejar nada. Gira y haz zoom a tu
+     gusto a mitad de camino: debe quedarse como lo dejes.
+   - Abre el Mapa (🗺️), pulsa la casa de Izan y mira cómo Aria va
+     andando hasta su puerta.
+   - Entra en casa de Izan: la sala debe sentirse amplia y él debe
+     verse chico de pelo rizado corto. Habla con él.
+   - Date una vuelta por las demás casas (Edu con gafas, Popi calvo
+     con barba junto a su horno, Don Mariano con su barba blanca...)
+     y vuelve por el camino: no debe atravesar ninguna casa ni
+     ninguna valla.
+
+QUÉ SE VERIFICÓ
+---------------
+- Sintaxis de la página (node --check) y personajes.json válido
+  con sus 9 aldeanos (posiciones nuevas de Pinchi y de todos los
+  aldeanos en sus salas amplias).
+- Pruebas de geometría en Node: las 9 salas miden 10,4 × 8,4 m con
+  3,2 m de techo; la puerta, el aldeano y el punto de charla quedan
+  dentro de la sala y fuera de los muebles; paseos simulados
+  puerta→aldeano y aldeano→puerta llegan en las 9 casas. Camino:
+  muestreado cada 0,5 m, la casa más cercana queda a 3,27 m y la
+  valla más cercana a 2,63 m (mínimo exigido: 1,5 m). Rutas
+  simuladas puerta→plaza, plaza→cada puerta y puerta de Aria→cada
+  puerta: todas llegan.
+- Pruebas del mapa en Node: la plaza, la puerta de Aria y las 9
+  casas caen dentro del lienzo; hay una entrada de mapa por casa;
+  pulsar el centro de cada casa devuelve esa casa, el pozo devuelve
+  la plaza y la casa de Aria devuelve la suya; la escala (píxeles
+  por metro) cuadra con la barra de 10 m.
+- Pruebas de cámara en Node: el seguimiento converge sobre Aria y
+  la distancia cámara–objetivo se conserva exacta al seguirla; el
+  ajuste de distancia entre contextos es monótono y sin saltos (máx.
+  0,3 m por frame); los límites de suelo y de sala se cumplen.
+- Prueba con la librería VRM real y el modelo real (three-vrm
+  3.5.5): 9/9 aldeanos creados. En cada chico: pelo largo oculto
+  (4 mallas), pelo corto presente (Izan: 16 rizos), escalas
+  masculinas aplicadas (cuello 1,2; cabeza 1,05×0,98; pecho ancho
+  y plano; cadera 0,9; brazos 1,15–1,22), pantalón y botas con su
+  color exacto, cinturón puesto; caballeros con peto y hombreras;
+  barba en Popi, Pinchi, Andrew y Don Mariano. Susi y Sabina: pelo
+  visible y sin escalas masculinas. Las pruebas encontraron y
+  corrigieron cuatro fallos reales antes de entregarte nada: un
+  error que habría dejado a los aldeanos sin crear, la barba que
+  le faltaba a Don Mariano, un rincón entre la mesa y las sillas
+  donde Aria se habría quedado atascada al andar (las sillas ya no
+  estorban) y un clic del mapa que se ignoraba si Aria estaba
+  haciendo un gesto (ahora el gesto se corta y el viaje empieza).
+- Prueba completa de la página en navegador simulado (jsdom) con
+  el servidor real y un Ollama de prueba: Aria y los 9 aldeanos
+  cargan; en casa los botones interiores se ven y Ordenador la
+  lleva a su mesa; al salir, los botones desaparecen y pedir el
+  Ordenador desde fuera no hace nada; la cámara conserva el zoom
+  puesto (6 m) y el objetivo queda sobre Aria; el mapa se abre,
+  dibuja y al pulsar la casa de Izan Aria camina hasta su puerta;
+  dentro de la casa de Izan sale el botón Hablar, los botones de
+  Aria están ocultos, la cámara queda dentro de la sala, Izan
+  responde en el diálogo y el diálogo se cierra bien; la vista
+  cenital entra y restaura el encuadre; sin errores de página.
+- Servidor: /api/estado, /api/personajes (9, con las posiciones
+  nuevas), /api/npc/chat y /api/npc/historial responden bien.
+
+QUÉ MIRAR TÚ (Jose)
+-------------------
+Lo que solo tus ojos pueden juzgar en tu PC:
+1. Que Izan y los demás se vean CHICOS (Izan de rizos cortos, Edu
+   menudo con gafas). La cara sigue siendo la del modelo de ejemplo:
+   si alguno te sigue pareciendo chica, dime quién y le doy otra
+   pasada.
+2. Que las salas se sientan amplias y cómodas, y que la cámara
+   dentro no te moleste al girar.
+3. Que el camino de tu casa a la plaza no atraviese ninguna casa ni
+   ninguna valla (la casa de Pinchi ahora está apartada).
+4. Que fuera de casa no salgan los botones de dentro.
+5. Que el mapa te guste y que pulsar una casa lleve a Aria hasta su
+   puerta.
+6. Que la cámara te siga sin tocarte el zoom al salir de casa y al
+   andar por la aldea.
+Cuando lo veas, seguimos con la historia de Valdaria: queda por
+elegir la primera semilla del Cuaderno (el secreto de Don Mariano,
+las huellas en el camino o la menta de Sabina).

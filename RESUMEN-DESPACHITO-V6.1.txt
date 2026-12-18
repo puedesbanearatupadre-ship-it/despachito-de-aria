@@ -1,0 +1,141 @@
+DESPACHITO DE ARIA v6.1 — CASAS HABITABLES Y ALDEANOS DE VERDAD
+================================================================
+
+QUÉ SE CORRIGIÓ
+---------------
+Jose probó la v6 y encontró dos cosas: no se podía entrar en
+ninguna casa de la aldea y no aparecían los 9 personajes. Las dos
+están arregladas:
+
+1. LOS ALDEANOS YA APARECEN (era un fallo de código, encontrado y
+   corregido en la raíz): la v6 creaba a cada aldeano con una
+   función de clonado que no existe en la versión de la librería
+   VRM que usa la página; cada intento fallaba en silencio y la
+   aldea quedaba vacía. Ahora el modelo se descarga una sola vez y
+   cada aldeano se crea como una instancia completa y real del
+   modelo, con su ropa, su pelo, su atrezo y su etiqueta con
+   nombre y rol. Y hay red de seguridad: si alguna instancia
+   fallara, ese aldeano aparece igualmente como personaje
+   estilizado con su aspecto (casco, barba, gafas, arco...), para
+   que nunca falte nadie. Cada aldeano lleva además una esfera de
+   clic invisible y generosa: pulsar sobre él (o sobre su etiqueta)
+   funciona aunque no apuntes fino.
+
+2. LAS 9 CASAS SE PUEDEN VISITAR POR DENTRO. Cada casa tiene su
+   cartel de madera con el nombre de su dueño junto a la puerta.
+   Para entrar: pulsa la puerta o el cartel, o acércate y usa el
+   botón «🚪 Entrar — Casa de…» que aparece abajo. Aria camina
+   hasta la puerta, hay un fundido breve y aparece dentro, con la
+   cámara encuadrada en la habitación. Dentro, junto a la puerta,
+   el botón «🚪 Salir» (o pulsar la puerta) la devuelve a la calle.
+   Dentro se anda igual que fuera: WASD, flechas, pad o clic en el
+   suelo; Aria esquiva los muebles.
+
+3. CADA ALDEANO VIVE DENTRO DE SU CASA, en su sitio: los caballeros
+   junto a su armero (con su escudo de color en la pared y su
+   espada), Popi junto a su horno de pan encendido y sus estanterías
+   de panes, Pinchi junto a su altar con velas y la cuerda de la
+   campana, Don Mariano junto a su gran chimenea y su mesa larga
+   con silla dorada, Susi y Andrew junto a su perchero de arcos
+   (con blanco de práctica junto a la puerta y pieles en la cama) y
+   Sabina junto a sus estanterías de pociones de colores, su
+   caldero y sus macetas. Todas las casas tienen chimenea u horno
+   con luz cálida que parpadea, mesa con sillas, cama y ventanas
+   que se encienden de noche.
+
+4. HABLAR ES FÁCIL: dentro de una casa, al acercarte al aldeano
+   aparece el botón «💬 Hablar con…»; también puedes pulsar sobre
+   él. Aria se coloca frente a él, el aldeano se gira hacia ella y
+   se abre el diálogo de siempre (su voz, su memoria de vuestras
+   charlas, «🧹 Olvidar» y «← Volver con Aria»).
+
+Todo lo demás de la v6 sigue igual: la aldea por fuera con su
+plaza, su pozo y su camino, las casas decoradas (estandartes, el
+campanario de Pinchi, el huerto de Sabina, faroles y ventanas de
+noche), la memoria de Aria, la pizarra, la barra compacta, el
+día/noche y el filtro que impide que Aria imite errores de Ollama.
+
+CÓMO PROBARLO
+-------------
+1. Cierra la ventana antigua del servidor si la tuvieras abierta
+   («Servidor de Aria») y arranca con scripts\ARRANCAR_ARIA.bat (o
+   el acceso directo «Aria - Despachito» del escritorio). Abre
+   http://localhost:8000/despacho/ y espera a «Aria lista ✓»:
+   mientras se crean los aldeanos verás «Creando aldeanos… n/9».
+2. Pulsa «🏘️ Aldea». Al llegar a la plaza, acércate a la puerta de
+   una casa (fíjate en el cartel con el nombre): aparecerá el botón
+   «🚪 Entrar — Casa de…». Púlsalo y Aria entrará.
+3. Dentro, acércate al dueño y pulsa «💬 Hablar con…» (o pulsa
+   sobre él). Prueba con 2 o 3 casas: por ejemplo Popi (su horno),
+   Izan (su armero) y Sabina (sus pociones).
+4. Para salir: acércate a la puerta y pulsa «🚪 Salir», o pulsa la
+   puerta. De noche (botón «🌙 Noche») las chimeneas iluminan cada
+   habitación y las ventanas brillan desde fuera.
+5. Si cierras la página estando dentro de una casa, al volver Aria
+   amanecerá junto a la puerta de esa misma casa.
+
+QUÉ SE VERIFICÓ (antes de entregar)
+-----------------------------------
+- La causa del fallo se reprodujo con la librería real: la función
+  de clonado de la v6 no existe en three-vrm 3.5.5 (error
+  «VRMUtils.clone is not a function») y los 9 aldeanos fallaban.
+  El camino nuevo (instancia por aldeano desde los bytes del
+  modelo) se probó con la misma librería: 9 de 9 instancias con
+  mallas visibles, parpadeo y boca funcionando, y la esfera de
+  clic y la etiqueta reciben los clics del ratón.
+- Geometría de las 9 casas probada por simulación: la puerta, el
+  sitio de cada aldeano y el punto donde se para Aria a hablar
+  (a 1,2 m) quedan dentro de la habitación y fuera de los muebles;
+  los paseos puerta→aldeano y aldeano→puerta llegan sin atascarse
+  en las 9 casas, y las rutas de la plaza a cada puerta funcionan.
+- La página completa se ejecutó de principio a fin contra el
+  servidor real (con Ollama simulado): arranca, crea los 9
+  aldeanos, Aria entra en casa de Popi (se ve el interior y se
+  oculta la fachada), aparece el botón «Hablar con Popi», el
+  diálogo se abre con su saludo, y Aria sale a la calle. Segunda
+  pasada: prompt «Entrar» junto a la puerta de Sabina, entrada,
+  diálogo, prompt «Salir» y salida pulsando la puerta interior.
+  Sin errores de ejecución.
+- Servidor: /api/personajes devuelve los 9 aldeanos con sus
+  posiciones interiores nuevas; /api/npc/chat, historial y olvidar
+  funcionan con el archivo nuevo; /api/chat, /api/pizarra y
+  /api/estado siguen bien. El servidor (app.py) no ha cambiado.
+- Sintaxis del JavaScript comprobada y rasgos de la v6 presentes
+  (barra, poses, pizarra, chat de aldeanos, voces).
+
+QUÉ DEBES MIRAR TÚ (solo se ve en tu PC)
+----------------------------------------
+- Los interiores: que cada habitación se vea acogedora y que el
+  atrezo (armero, horno, altar, pociones...) quede en su sitio y
+  no torcido ni atravesado. Si algún objeto sale raro, dímelo y lo
+  ajusto.
+- Que ningún personaje falte: entra en las 9 casas y comprueba que
+  cada dueño está en la suya, con su aspecto (Izan con rizos y sin
+  nada en la cabeza, Edu con gafas, Leo el más alto, Popi calvo y
+  grande, Pinchi con barba larga y coleta, Don Mariano con gafas
+  doradas, Susi con pelo largo liso negro, Andrew grande con
+  barba, Sabina con su flor y sus frascos).
+- La cámara dentro de las casas: al entrar se coloca tras Aria;
+  si en alguna casa se mete en una pared al girarla, dímelo.
+- El aspecto general: aquí no puedo renderizar el 3D, así que el
+  visto bueno visual es tuyo, como siempre.
+
+ARCHIVOS DE ESTE PARCHE
+-----------------------
+- despacho/index.html (sustituye al anterior)
+- despacho/README-DESPACHO.md (documentación actualizada)
+- backend/personajes.json (posiciones interiores; sustituye al
+  anterior — cierra y vuelve a arrancar el servidor para que lo
+  lea)
+- RESUMEN-DESPACHITO-V6.1.txt (este archivo)
+El servidor (backend/app.py) no cambia en esta versión.
+
+FUENTES Y RIESGO
+----------------
+Sin descargas nuevas: se usan las mismas librerías que ya cargaba
+la página (three.js y three-vrm desde jsDelivr) y el mismo modelo
+VRM de ejemplo de pixiv. Todo el código nuevo es local y procedural
+(interiores y personaje de repuesto se construyen con código, sin
+archivos externos). Riesgo: bajo; el cambio principal es cómo se
+crean los aldeanos y las casas habitables. Si algo fallara, la v6
+sigue en su zip (parche-despachito-v6.zip) para volver atrás.

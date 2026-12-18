@@ -1,0 +1,192 @@
+RESUMEN — EL DESPACHITO DE ARIA v5
+=================================
+Fecha: 17 de diciembre de 2026.
+
+QUÉ ARREGLA ESTA VERSIÓN
+--------------------------------------------------------------
+Probando la v4 viste que la habitación grande, los brazos y la
+memoria iban bien, pero el chat fallaba con «HTTP Error 404»:
+Ollama estaba en marcha, pero el modelo de Aria
+(edtore/qwen3.5-hermes:latest) no estaba descargado en tu Ollama.
+Esta v5 lo resuelve con un arranque de un clic y mensajes que
+dicen exactamente qué falta, sin errores crudos.
+
+ARRANQUE DE UN CLIC: scripts\ARRANCAR_ARIA.bat (NUEVO)
+--------------------------------------------------------------
+Un solo doble clic hace todo, en este orden:
+
+1. OLLAMA: si Ollama no responde, lo arranca él solo y espera a
+   que conteste (hasta unos 30 segundos). Si Ollama no estuviera
+   instalado, te dice de dónde bajarlo (su web oficial) y se para.
+2. MODELO: lee el modelo de backend\personality.json y comprueba
+   si está descargado. Si falta, te avisa antes de descargar
+   (fuente y tamaño, ver «Primera vez» abajo) y lo descarga con
+   ollama pull, enseñándote el progreso. Si ya está, no descarga
+   nada.
+3. SERVIDOR: si el servidor de Aria ya está en marcha, lo deja
+   como está; si no, lo arranca en su ventana «Servidor de Aria»
+   y espera a que responda (hasta unos 20 segundos).
+4. NAVEGADOR: abre http://localhost:8000/despacho/
+5. ACCESO DIRECTO: la primera vez crea en tu Escritorio el acceso
+   «Aria - Despachito». A partir de ahí, un doble clic ahí y todo
+   arranca solo.
+
+Si algo falla, la ventana se queda abierta (pause) con el motivo
+y qué hacer: nada de ventanas que se cierran sin decir nada.
+
+PRIMERA VEZ: LA DESCARGA DEL MODELO
+--------------------------------------------------------------
+- FUENTE: el registro oficial de modelos de Ollama (ollama.com),
+  descargado con el propio Ollama (ollama pull). No se instala
+  ningún programa más ni se baja nada de otro sitio.
+- TAMAÑO: varios GB. Solo se descarga esta primera vez; puede
+  tardar según tu conexión. El .bat te lo dice antes de empezar
+  y verás el progreso de la descarga. Las próximas veces el
+  arranque es cuestión de segundos.
+- Si la descarga se corta, vuelve a ejecutar el .bat: Ollama
+  reanuda la descarga donde iba.
+
+MENSAJES QUE DICEN QUÉ FALTA (YA NO «HTTP ERROR 404»)
+--------------------------------------------------------------
+- Si el modelo no está descargado, Aria te lo dice así y te
+  manda a ARRANCAR_ARIA.bat (que lo descarga solo).
+- Si Ollama no responde, el mensaje es otro y también te manda
+  al .bat.
+- Además, si el servidor está en marcha pero falta Ollama o el
+  modelo, bajo el chat aparece el aviso «🧠 A Aria le falta su
+  cerebro: ejecuta scripts\ARRANCAR_ARIA.bat y espera a que
+  descargue el modelo la primera vez.» Desaparece solo en cuanto
+  todo está listo.
+- El indicador «Aria está pensando» ya no se queda pegado tras
+  un error: desaparece siempre, también en las acciones de los
+  rincones (pizarra, libros, ventana, lectura).
+- La pestaña del navegador ya tiene su iconito (una casita
+  azul): la consola deja de mostrar el 404 de favicon.ico.
+
+INTERFAZ MÁS LIMPIA (LO QUE PEDISTE: «MUCHO BOTÓN»)
+--------------------------------------------------------------
+Los 15 botones en 4 filas que tapaban la habitación son ahora
+UNA barra compacta y semitransparente abajo del todo. La
+habitación se ve mucho más. Dónde está cada cosa:
+
+- «Ir a» (siempre visible): Pizarra, Libros, Ordenador, Ventana
+  y Lectura, como antes.
+- «😊 Gestos ▾»: abre un menú pequeño encima de la barra con
+  Guiñar, Sonreír, Saludar, Sentarse/Levantarse y Pensar.
+- Quiz y Pomodoro: siguen a la vista, como botones sueltos.
+- «··· Más»: menú con Noche/Día, Vista arriba, Probar mi .vrm
+  y Ayuda.
+- Los menús se cierran al pulsar fuera, con la tecla Esc o al
+  elegir una acción; solo puede haber uno abierto.
+- Las etiquetas flotantes de los rincones (Pizarra, Libros...)
+  son ahora más pequeñas y semitransparentes; al pasar el ratón
+  se ven del todo y siguen siendo pulsables. La etiqueta
+  «Ayuda» flotante ha desaparecido (la Ayuda vive en «··· Más»).
+- Todo lo demás sigue igual: el chat con sus chips, el pad
+  táctil, las teclas WASD y los clics en los objetos y en el
+  suelo. Ningún botón ha perdido su función: Sentarse sigue
+  cambiando a Levantarse, Noche a Día, Vista arriba a Vista
+  normal, y el selector de .vrm funciona igual.
+
+ARCHIVOS DE ESTE ZIP (solo los cambiados) — DÓNDE VA CADA UNO
+---------------------------------------------------------------
+Copia el contenido dentro de D:\11 ni lo se\amigo-virtual\amigo-virtual\
+(la carpeta que ya tiene backend\, cara\, vrm\, web\ y despacho\):
+
+- scripts\ARRANCAR_ARIA.bat ...... NUEVO, va en scripts\
+- despacho\index.html ............ SUSTITUIR el que hay en despacho\
+- despacho\README-DESPACHO.md .... SUSTITUIR el que hay en despacho\
+- backend\app.py ................. SUSTITUIR el que hay en backend\
+- RESUMEN-DESPACHITO-V5.txt ...... este archivo (no hace falta copiarlo)
+
+No cambia nada de cara\, web\, vrm\, scripts\INICIAR_DESPACHO.bat
+ni scripts\INSTALAR_VOZ_EDGE.bat. Tu memoria guardada
+(memoria\memoria.db) y la caché de voz se conservan tal cual.
+
+CÓMO ARRANCAR (A PARTIR DE AHORA)
+--------------
+1. Doble clic en scripts\ARRANCAR_ARIA.bat. La primera vez:
+   descarga el modelo (varios GB, con progreso a la vista),
+   arranca todo, abre el navegador y te deja el acceso directo
+   «Aria - Despachito» en el Escritorio.
+2. Las próximas veces: doble clic en ese acceso directo y ya.
+3. Para apagar el servidor, cierra su ventana «Servidor de
+   Aria». Ollama puede quedarse en marcha sin problema.
+
+scripts\INICIAR_DESPACHO.bat sigue funcionando como antes
+(arranca el servidor y abre el navegador), pero no descarga el
+modelo ni crea el acceso directo: el que hay que usar ahora es
+ARRANCAR_ARIA.bat.
+
+QUÉ SE HA COMPROBADO (aquí, sin navegador)
+--------------------------------------------
+- Sintaxis del JavaScript del despacho: OK (node --check).
+  backend\app.py compila: OK.
+- Servidor real levantado en una copia aislada y probado:
+  - Sin Ollama: /api/estado dice ollama=false y
+    modelo_disponible=false, y el chat responde con el mensaje
+    de «Ollama no responde» (ya no el error crudo).
+  - Con un Ollama de mentira que devuelve 404 al chat (modelo
+    sin descargar, tu caso): /api/estado dice ollama=true y
+    modelo_disponible=false, y el chat responde con el mensaje
+    del modelo que falta, nombrándolo y mandándote a
+    ARRANCAR_ARIA.bat.
+  - Con el modelo presente: modelo_disponible=true y el chat
+    responde normal.
+  - Los mensajes de error no entran en el historial visible
+    (como antes), y /favicon.ico responde 200 con el iconito.
+  - La página servida lleva la barra nueva, el aviso de
+    cerebro y el icono; la rejilla vieja de botones ya no está.
+- Interfaz: comprobación automática de que las 15 acciones
+  siguen conectadas (los 5 destinos y los 10 botones con sus
+  manejadores), de que los menús se abren y cierran (fuera,
+  Esc, al elegir), y de que Ayuda vive dentro de «··· Más».
+  Todo lo de la v4 sigue en su sitio (pose relajada, habitación
+  grande, memoria, voz, quiz, Pomodoro, día/noche, pad táctil).
+- El .bat, revisado paso a paso en los cuatro escenarios
+  (Ollama apagado y sin modelo; Ollama encendido y sin modelo;
+  todo listo; servidor ya en marcha): cada camino llega a abrir
+  el navegador o a un error claro con pause. La descarga solo
+  se ejecuta si el modelo falta de verdad, y el acceso directo
+  solo se crea si no existe (si algo de eso fallara, el
+  arranque sigue igual).
+
+QUÉ NO SE HA PODIDO PROBAR (hay que probarlo en tu PC, Jose)
+-------------------------------------------------------------
+- La descarga real del modelo y la creación del acceso directo
+  ocurren en tu PC (aquí no hay Ollama ni Escritorio de
+  Windows). Comprueba:
+  - Doble clic en scripts\ARRANCAR_ARIA.bat: se descarga el
+    modelo (tarda un rato, con progreso), se abre el navegador
+    y aparece el acceso «Aria - Despachito» en el Escritorio.
+  - Escribe «hola»: Aria debe responderte y hablarte con la
+    voz de Elvira (la voz natural ya la tienes instalada).
+  - Cierra el navegador y el servidor, y arranca desde el
+    acceso directo: debe ir todo solo, sin descargar nada.
+- La interfaz nueva, a tus ojos:
+  - La habitación se ve mucho más (una sola barra fina abajo).
+  - «Ir a» lleva a Aria a cada rincón; «Gestos» abre su menú
+    y cada gesto funciona (Sentarse cambia a Levantarse);
+    Quiz y Pomodoro abren sus paneles; en «··· Más» funcionan
+    Noche/Día, Vista arriba, Probar mi .vrm y Ayuda.
+  - Los menús se cierran al pulsar fuera, con Esc y al elegir.
+  - Las etiquetas flotantes se ven más discretas y se pueden
+    pulsar igual; ya no hay etiqueta «Ayuda» flotante.
+- Si ejecutas ARRANCAR_ARIA.bat con el servidor ya en marcha,
+  debe decirte que ya estaba y abrir el navegador sin más.
+
+FUENTES Y RIESGO
+----------------
+- El modelo se descarga del registro oficial de Ollama
+  (ollama.com) con el propio Ollama: es la fuente oficial del
+  programa que ya tienes instalado. Son varios GB de pesos de
+  un modelo de lenguaje: no es un programa ejecutable, es el
+  «cerebro» que Ollama carga en tu PC. Todo sigue siendo local:
+  nada de lo que escribes sale del PC.
+- El resto del parche son archivos de texto revisables
+  (HTML/Python/.bat), como siempre. El .bat usa solo programas
+  que ya trae Windows (curl.exe, PowerShell para leer el nombre
+  del modelo y crear el acceso directo) y Ollama. El servidor
+  sigue escuchando solo en localhost.
+- La voz natural sigue siendo el paquete oficial «edge-tts» de
+  PyPI de la v3. Pásale el antivirus al zip por costumbre.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aria — la guerrera azul</title>
+<style>
+body{margin:0;font-family:system-ui;background:#0b1220;color:#e8eefc;display:flex;min-height:100vh}
+#escena{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 50% 30%,#1b3a5e,#0b1220)}
+#avatar{width:min(420px,80vw);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));transition:transform .35s}
+#cara{width:min(380px,80vw);aspect-ratio:1;border-radius:50%;object-fit:cover;display:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));border:3px solid #2a4a7a}
+#escena.modo-cara #avatar{display:none}
+#escena.modo-cara #cara{display:block;animation:respira 4s ease-in-out infinite}
+#escena.modo-cara #cara.hablando{animation:habla-cara .22s ease-in-out infinite alternate}
+@keyframes habla-cara{from{transform:scale(1)}to{transform:scale(1.015) translateY(1px)}}
+#avatar.respira{animation:respira 4s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.012)}}
+#avatar.hablando{animation:habla .28s ease-in-out infinite alternate}
+@keyframes habla{from{transform:translateY(-2px) rotate(-.4deg)}to{transform:translateY(2px) rotate(.4deg) scale(1.01)}}
+#avatar.asiente{animation:asiente .6s ease}
+@keyframes asiente{0%,100%{transform:rotate(0)}30%{transform:rotate(1.2deg) translateY(3px)}60%{transform:rotate(-.6deg)}}
+#estado{margin-top:12px;color:#9fc3ff;min-height:1.4em}
+#chat{width:380px;max-width:100vw;background:#111a2e;border-left:1px solid #223;display:flex;flex-direction:column}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.burbuja{padding:10px 12px;border-radius:14px;max-width:92%;line-height:1.45;white-space:pre-wrap}
+.yo{align-self:flex-end;background:#1e5eff}.ella{align-self:flex-start;background:#1c2a44}
+#barra{display:flex;gap:8px;padding:12px;border-top:1px solid #223}
+input{flex:1;padding:10px;border-radius:10px;border:1px solid #334;background:#0d1526;color:#fff}
+button{padding:10px 12px;border-radius:10px;border:0;background:#1e5eff;color:#fff;cursor:pointer}
+button.sec{background:#223}
+@media(max-width:800px){body{flex-direction:column}#chat{width:100%;height:45vh}}
+</style></head><body>
+<div id="escena">
+  <img id="avatar" class="respira" src="assets/guerrera.png" alt="Aria, la guerrera azul">
+  <img id="cara" src="assets/guerrera-cara.png" alt="Cara de Aria">
+  <div id="estado">Hola, soy Aria. Escríbeme o pulsa el micro y háblame.</div>
+  <div style="color:#7d8aa8;font-size:13px;margin-top:6px">Voz y texto · Memoria local · Ollama en tu PC</div>
+  <div style="margin-top:10px"><button class="sec" id="vista" style="background:#223;color:#fff;border:0;padding:8px 12px;border-radius:10px;cursor:pointer">Ver cara (para hablar)</button></div>
+</div>
+<div id="chat"><div id="log"></div>
+<div id="barra">
+  <input id="texto" placeholder="Escríbele a Aria..." autocomplete="off">
+  <button id="micro" class="sec" title="Hablar por voz">🎙️</button>
+  <button id="enviar">Enviar</button>
+</div>
+<div style="padding:0 12px 12px;color:#7d8aa8;font-size:12px"><label><input type="checkbox" id="voz" checked> Que me responda hablando</label></div>
+</div>
+<script>
+const log=document.getElementById('log'), inp=document.getElementById('texto'), av=document.getElementById('avatar'), cara=document.getElementById('cara'), escena=document.getElementById('escena'), estado=document.getElementById('estado');
+document.getElementById('vista').onclick=()=>{
+  const modoCara=escena.classList.toggle('modo-cara');
+  document.getElementById('vista').textContent=modoCara?'Ver cuerpo entero':'Ver cara (para hablar)';
+};
+function burbuja(t,cls){const d=document.createElement('div');d.className='burbuja '+cls;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function hablar(texto){
+  if(!document.getElementById('voz').checked) return;
+  const s=speechSynthesis; s.cancel();
+  const u=new SpeechSynthesisUtterance(texto); u.lang='es-ES'; u.rate=1;
+  const v=s.getVoices().find(v=>/es/i.test(v.lang)&&/female|femenina|mujer|paulina|monica|elena|lucia/i.test(v.name))||s.getVoices().find(v=>/^es/i.test(v.lang));
+  if(v) u.voice=v;
+  u.onstart=()=>{av.classList.add('hablando');cara.classList.add('hablando');estado.textContent='Aria está hablando...'};
+  u.onend=()=>{av.classList.remove('hablando');cara.classList.remove('hablando');estado.textContent='Te escucho.';av.classList.add('asiente');setTimeout(()=>av.classList.remove('asiente'),650)};
+  s.speak(u);
+}
+async function enviar(texto){
+  texto=(texto||inp.value).trim(); if(!texto) return; inp.value='';
+  burbuja(texto,'yo'); estado.textContent='Aria está pensando...';
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto})});
+    const j=await r.json(); const resp=j.respuesta||j.error||'Sin respuesta';
+    burbuja(resp,'ella'); hablar(resp);
+  }catch(e){ burbuja('No llego al servidor local. Arranca scripts/INICIAR.bat y que Ollama esté en marcha.','ella'); }
+}
+document.getElementById('enviar').onclick=()=>enviar();
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')enviar()});
+// Voz a texto con el navegador (gratis, sin instalar)
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('micro').onclick=()=>{
+  if(!Rec){alert('Este navegador no tiene reconocimiento de voz. Usa Chrome o Edge.');return}
+  const r=new Rec(); r.lang='es-ES'; r.interimResults=false;
+  estado.textContent='Escuchando... habla ahora'; r.start();
+  r.onresult=e=>enviar(e.results[0][0].transcript);
+  r.onerror=()=>estado.textContent='No te he oído bien, prueba otra vez.';
+  r.onend=()=>{if(estado.textContent.startsWith('Escuchando'))estado.textContent='Te escucho.'};
+};
+// Parpadeo / gesto idle suave cada pocos segundos
+setInterval(()=>{av.style.filter='brightness(.92)';setTimeout(()=>av.style.filter='',140)},4200);
+</script></body></html>
