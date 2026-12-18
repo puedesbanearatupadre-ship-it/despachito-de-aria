@@ -1,9 +1,22 @@
-# El despachito de Aria — v6.3
+# El despachito de Aria — v6.4
 
 Una oficina 3D en el navegador donde Aria **anda, mira, parpadea y habla en
 directo**. Es la fase del cuerpo 3D: la cara de MuseTalk (`cara/`) sigue
 intacta y sin tocar, esto es otra cosa — el avatar VRM de la demo, pero
 dentro de un despacho con cosas que hacer.
+
+**Nuevo en v6.4** (correcciones de tu prueba visual de la v6.3):
+los 7 varones ya no tienen los brazos en V ni en T —la pose del
+modelo masculino llevaba el signo contrario y las manos quedaban
+sobre la cabeza; ahora los brazos caen naturales junto al cuerpo—.
+Fuera las «chapas» de pecho de los caballeros: Izan, Edu y Leo se
+leen por su túnica de color, casco o rizos, escudo, capa y espada.
+Edu y los demás chicos llevan pelo corto de verdad (se oculta el
+pelo del modelo y se pone pelo corto por personaje; Popi sigue
+calvo y Susi/Sabina no cambian). Y dentro de cada casa ya solo se
+ve esa sala y su dueño: nada de otra casa dentro, árboles, setos
+ni vecinos ajenos pegados, porque el exterior y los otros 8
+aldeanos se ocultan al entrar y vuelven al salir.
 
 **Nuevo en v6.3** (correcciones de tu prueba de la v6.2): las salas
 de los 9 vecinos son **todavía más grandes: 14 × 11 m con techo de

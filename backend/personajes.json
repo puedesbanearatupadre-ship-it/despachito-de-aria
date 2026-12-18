@@ -22,8 +22,8 @@
       "voz": "es-ES-AlvaroNeural",
       "rizos": true,
       "casco": false,
-      "aspecto": "Chico joven y esbelto, de pelo rizado corto castaño, sin nada en la cabeza (ni casco ni diadema), peto de acero con franja roja, escudo y capa rojos y espada al cinto.",
-      "corpulencia": 0.95,
+      "aspecto": "Chico joven, pelo rizado corto castaño, sin nada en la cabeza (ni casco ni diadema), túnica roja de caballero, escudo y capa rojos y espada al cinto.",
+      "corpulencia": 1.04,
       "chico": true
     },
     {
@@ -31,7 +31,7 @@
       "color": "#2563eb",
       "colorPelo": "#1c1c22",
       "colorRopa": "#24406e",
-      "escala": 0.97,
+      "escala": 0.98,
       "id": "edu",
       "mira": -1.265,
       "nombre": "Edu",
@@ -45,8 +45,8 @@
       "tipo": "caballero",
       "voz": "es-ES-AlvaroNeural",
       "casco": true,
-      "aspecto": "Chico adolescente, menudo y esbelto, el más bajito de los caballeros, pelo corto oscuro y gafas finas, casco con penacho azul, peto de acero, escudo y capa azules.",
-      "corpulencia": 0.92,
+      "aspecto": "Chico adolescente menudo, el más bajito de los caballeros, pelo corto oscuro y gafas finas, casco con penacho azul, túnica azul de caballero, escudo y capa azules.",
+      "corpulencia": 1.02,
       "gafas": true,
       "chico": true
     },
@@ -69,8 +69,8 @@
       "tipo": "caballero",
       "voz": "es-ES-AlvaroNeural",
       "casco": true,
-      "aspecto": "Chico joven pero el más alto de los tres caballeros, esbelto, pelo corto castaño, casco con penacho dorado, peto de acero, escudo y capa dorados.",
-      "corpulencia": 0.98,
+      "aspecto": "Chico joven y el más alto de los tres caballeros, pelo corto castaño, casco con penacho dorado, túnica de caballero, escudo y capa dorados.",
+      "corpulencia": 1.06,
       "chico": true
     },
     {
@@ -187,7 +187,7 @@
       "tipo": "arquero",
       "voz": "es-ES-AlvaroNeural",
       "barba": "corta",
-      "corpulencia": 1.25,
+      "corpulencia": 1.3,
       "capuchaBajada": true,
       "aspecto": "Hombre grande y fuerte, pelo corto oscuro y barba completa, ropa verde y marrón de guardián.",
       "chico": true

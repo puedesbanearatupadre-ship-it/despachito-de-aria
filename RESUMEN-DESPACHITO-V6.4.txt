@@ -1,0 +1,43 @@
+DESPACHITO DE ARIA v6.4 — BRAZOS ABAJO, SIN CHAPAS, CASAS LIMPIAS
+================================================================
+
+QUÉ SE CORRIGIÓ (tu prueba visual de la v6.3)
+---------------------------------------------
+1. BRAZOS EN V/T: la pose de los 7 chicos llevaba el signo
+   contrario para su modelo masculino y las manos quedaban sobre
+   la cabeza. Ahora los brazos caen naturales junto al cuerpo,
+   con el codo un poco flexionado y las manos a la altura de la
+   cadera. Susi y Sabina no cambian.
+2. «CHAPAS» DE ARMADURA: fuera los petos y hombreras de Izan,
+   Edu y Leo. Se leen como caballeros por su túnica de color,
+   casco con penacho o rizos, escudo, capa y espada.
+3. EDU Y LOS CHICOS: pelo corto de verdad en los siete (se
+   oculta el pelo del modelo y se pone pelo corto por personaje;
+   Popi sigue calvo, Pinchi con coleta, Don Mariano con pelo
+   blanco a los lados y barba). Edu mantiene gafas y casco azul,
+   con un poco más de hombros. Andrew, grande y con barba.
+4. CASAS CONTAMINADAS: dentro de cada casa ya solo se ven esa
+   sala y su dueño. Nada de Edu pegado a Andrew, otra casa
+   dentro de la casa, árboles o setos dentro. Al salir, la
+   aldea vuelve a verse entera como antes.
+
+Se mantiene todo lo de la v6.3: salas de 14 x 11 m, Pinchi lejos
+del camino, minimapa con tecla M, pozo con historia y botones
+solo donde corresponden.
+
+CÓMO PROBARLO
+-------------
+1. Cierra la ventana antigua del servidor y la pestaña del juego.
+2. Descomprime instalador-despachito-v6.4.zip DENTRO de tu
+   carpeta amigo-virtual.
+3. Ejecuta INSTALAR-V6.4.bat. Debe decir
+   «Verificacion V6.4: CORRECTA» (hace copia de seguridad de
+   lo anterior en copia-seguridad-antes-v6.4).
+4. Arranca con scripts\ARRANCAR_ARIA.bat. Arriba debe poner v6.4.
+   Si sigue saliendo lo antiguo, pulsa Ctrl+F5.
+5. Prueba: entra en casa de Edu (solo Edu, brazos abajo, sin
+   chapa, pelo corto y gafas), en casa de Andrew (solo Andrew),
+   en casa de Izan (rizos, sin chapa roja) y en un par más.
+   Que no se vea ninguna otra casa, árbol ni vecino dentro.
+
+Tu memoria y tus charlas guardadas no se tocan.
